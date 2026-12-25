@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>都道府県バトル</title>
+<meta name="claude:search" content="日本地図の47都道府県で天下を争う、シヴィライゼーション風のリアルタイムストラテジー。六角形のマスの地図で好きな県を操作し、攻撃・上陸・同盟・守り、技術ツリーの研究、国の方針、名所の奪い合いを進めて、制覇・科学・文化の3つの勝利を目指す。優勝を予想して自動バトルを観戦することもできる。自分の県は赤、ほかは色分けで表示。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>@font-face{font-family:"Dela Gothic One";font-weight:400 900;src:url(dela0.woff2) format("woff2");unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+B2,U+BD,U+D7,U+2026,U+2212,U+3000,U+3001,U+3002,U+300C,U+300D,U+301C,U+3041,U+3042,U+3043,U+3044,U+3045,U+3046,U+3047,U+3048,U+3049,U+304A,U+304B,U+304C,U+304D,U+304E,U+304F,U+3050,U+3051,U+3052,U+3053,U+3054,U+3055,U+3056,U+3057,U+3058,U+3059,U+305A,U+305B,U+305C,U+305D,U+305E,U+305F,U+3060,U+3061,U+3062,U+3063,U+3064,U+3065,U+3066,U+3067,U+3068,U+3069,U+306A,U+306B,U+306C,U+306D,U+306E,U+306F,U+3070,U+3071,U+3072,U+3073,U+3074,U+3075,U+3076,U+3077,U+3078,U+3079,U+307A,U+307B,U+307C,U+307D,U+307E,U+307F,U+3080,U+3081,U+3082,U+3083,U+3084,U+3085,U+3086,U+3087,U+3088,U+3089,U+308A,U+308B,U+308C,U+308D,U+308E,U+308F,U+3090,U+3091,U+3092,U+3093,U+3094,U+3099,U+309A,U+309D,U+309E,U+30A0,U+30A1,U+30A2,U+30A3,U+30A4,U+30A5,U+30A6,U+30A7,U+30A8,U+30A9,U+30AA,U+30AB,U+30AC,U+30AD,U+30AE,U+30AF,U+30B0,U+30B1,U+30B2,U+30B3,U+30B4,U+30B5,U+30B6,U+30B7,U+30B8,U+30B9,U+30BA,U+30BB,U+30BC,U+30BD,U+30BE,U+30BF,U+30C0,U+30C1,U+30C2,U+30C3,U+30C4,U+30C5,U+30C6,U+30C7,U+30C8,U+30C9,U+30CA,U+30CB,U+30CC,U+30CD,U+30CE,U+30CF,U+30D0,U+30D1,U+30D2,U+30D3,U+30D4,U+30D5,U+30D6,U+30D7,U+30D8,U+30D9,U+30DA,U+30DB,U+30DC,U+30DD,U+30DE,U+30DF,U+30E0,U+30E1,U+30E2,U+30E3,U+30E4,U+30E5,U+30E6,U+30E7,U+30E8,U+30E9,U+30EA,U+30EB,U+30EC,U+30ED,U+30EE,U+30EF,U+30F0,U+30F1,U+30F2,U+30F3,U+30F4,U+30F5,U+30F6,U+30F7,U+30F8,U+30F9,U+30FA,U+30FB,U+30FC,U+30FD,U+30FE,U+4E00,U+4E07,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E18,U+4E2D,U+4E3B,U+4E86,U+4E88,U+4E89,U+4E8B,U+4E92,U+4E94,U+4E95,U+4EA4,U+4EAC,U+4EBA,U+4ECF,U+4ED9,U+4EE3,U+4EE4,U+4EE5,U+4EF6,U+4F0A,U+4F0F,U+4F1A,U+4F4D,U+4F4F,U+4F50,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FC2,U+4FDD,U+500D,U+5012,U+5019,U+5024,U+5049,U+5074,U+5099,U+5104,U+512A,U+5143,U+5145,U+5146,U+5148,U+5149,U+5150,U+5165,U+5168,U+516D,U+5175,U+5178,U+5185,U+5186,U+518D,U+51FA,U+5203,U+5206,U+5207,U+5217,U+521D,U+5229,U+5236,U+523B,U+524D,U+5272,U+529B,U+52A0,U+52A9,U+52B9,U+52D5,U+52DD,U+52E2,U+5316,U+5317,U+533B,U+5343,U+534A,U+5357,U+5358,U+535A,U+5360,U+5370,U+53B3,U+53CE,U+53D6,U+53D7,U+53E3,U+53E4,U+53F0,U+53F3,U+5408,U+540C,U+540D,U+5411,U+5438,U+5439,U+547D,U+548C,U+54E1,U+5510,U+5546,U+554F,U+5668,U+56DE,U+56F2,U+56F3,U+56FA,U+56FD,U+571F,U+5727,U+5728,U+5730,U+5747,U+57A3,U+57CE,U+57FA,U+57FC,U+5802,U+5805,U+5831,U+5834,U+5857,U+5883,U+5897,U+58B3,U+58C1,U+58EB,U+5909,U+5916,U+591A,U+5922,U+5927,U+5929,U+592A,U+5931,U+5948,U+596A,U+597D,U+59CB,U+59EB,U+5A01,U+5A9B,U+5B50,U+5B57,U+5B58,U+5B66,U+5B87,U+5B88,U+5B8C,U+5B99,U+5B9A,U+5B9F,U+5BAE,U+5BBF,U+5BC6,U+5BCC,U+5BFA,U+5BFE,U+5C02,U+5C0A,U+5C0F,U+5C11,U+5C45,U+5C4A,U+5C4B,U+5C71,U+5C90,U+5CA1,U+5CA9,U+5CB8,U+5CF6,U+5D0E,U+5DDD,U+5DE5,U+5DE6,U+5DE8,U+5DEE,U+5E2F,U+5E4C,U+5E73,U+5E74,U+5E79,U+5E81,U+5E83,U+5E8A,U+5E8F,U+5E9C,U+5EA6,U+5EAB,U+5F15,U+5F31,U+5F37,U+5F53,U+5F62,U+5F71,U+5F85,U+5F8C,U+5FA9,U+5FB3,U+5FB4,U+5FC5,U+5FCD,U+5FD7,U+5FDC,U+6050,U+606F,U+6075,U+60C5,U+60F3,U+611B,U+614B,U+6210,U+6226,U+6238,U+623B,U+6240,U+624B,U+6253,U+6280,U+629E,U+62BC,U+6301,U+6307,U+639B,U+63A5,U+63CF,U+6469,U+6483,U+64CD,U+653B,U+6570,U+6575,U+6587,U+6599,U+65AD,U+65B0,U+65B9,U+65E5,U+65E9,U+660E,U+6613,U+6620,U+6625,U+6642,U+66A6,U+66F4,U+66F8,U+66FF,U+6700,U+6708,U+6709,U+6728,U+672A,U+672C,U+672D,U+6765,U+6771,U+677E,U+6797,U+679C,U+67A0,U+67FB,U+6803,U+6839,U+6843,U+68A8,U+68EE,U+696D,U+6A19,U+6A2A,U+6A4B,U+6A5F,U+6B21,U+6B4C,U+6B62,U+6B66,U+6B8A,U+6B8B,U+6BB5,U+6BCE,U+6C17,U+6C34,U+6C42,U+6C5F,U+6C7A,U+6C96,U+6CA2,U+6CBB,U+6CBF,U+6CC9,U+6CE2,U+6D25,U+6D5C,U+6D77,U+6D88,U+6E1B,U+6E21,U+6E29,U+6E2C,U+6E2F,U+6E56,U+6E80,U+6E96,U+6ECB,U+6F5F,U+706B,U+7070,U+70B9,U+7121,U+713C,U+7167,U+718A,U+71B1,U+7248,U+7269,U+7279,U+72B6,U+7387,U+7389,U+73FE,U+7403,U+7406,U+7409,U+751F,U+7523,U+7528,U+7530,U+7531,U+7532,U+7533,U+753A,U+753B,U+756A,U+767A,U+767D,U+767E,U+7684,U+76DB,U+76DF,U+76E4,U+76EE,U+76F4,U+76F8,U+770C,U+7740,U+77E2,U+77E5,U+77ED,U+77F3,U+7802,U+7814,U+7832,U+78BA,U+793A,U+793E,U+795E,U+796D,U+7981,U+798F,U+79CB,U+79D1,U+79D2,U+79FB,U+7A0E,U+7A2E,U+7A4D,U+7A76,U+7A7A,U+7ACB,U+7ADC,U+7B97,U+7BC4,U+7BC9,U+7C73,U+7CF8,U+7D00,U+7D04,U+7D0D,U+7D30,U+7D42,U+7D44,U+7D4C,U+7D50,U+7D71,U+7D75,U+7D9A,U+7DAD,U+7DCF,U+7DDA,U+7DE8,U+7E01,U+7E04,U+7E26,U+7F6E,U+7FA4,U+8005,U+8015,U+80FD,U+8108,U+8131,U+81EA,U+822A,U+8239,U+8266,U+826F,U+8272,U+8328,U+8336,U+843D,U+8449,U+84B8,U+85A9,U+85AC,U+884C,U+8853,U+8857,U+8868,U+88CF,U+88DC,U+88FD,U+897F,U+8981,U+8987,U+898B,U+89A7,U+89B3,U+89D2,U+89E3,U+8A08,U+8A18,U+8A2D,U+8A66,U+8A71,U+8A8D,U+8AAC,U+8AAD,U+8ABF,U+8B77,U+8C46,U+8C4A,U+8CA0,U+8CBB,U+8CBF,U+8CC0,U+8D64,U+8D77,U+8DB3,U+8DEF,U+8EAB,U+8ECA,U+8ECD,U+8FB2,U+8FBC,U+8FCE,U+8FD1,U+8FD4,U+9000,U+9001,U+9014,U+901F,U+9032,U+904A,U+904E,U+9053,U+9054,U+9055,U+9060,U+9063,U+9078,U+90A3,U+90CE,U+90E8,U+90F7,U+90FD,U+914D,U+91CC,U+91CD,U+91CE,U+91CF,U+91D1,U+91DD,U+9244,U+9280,U+9332,U+9577,U+9589,U+958B,U+9593,U+95A2,U+95A3,U+95D8,U+961C,U+962A,U+963F,U+9650,U+9662,U+9664,U+9678,U+968A,U+969B,U+96A0,U+96BB,U+96C6,U+96E2,U+96E3,U+96F2,U+96FB,U+9752,U+9759,U+9762,U+97F3,U+97FF,U+9806,U+9818,U+985E,U+98A8,U+98DB,U+990A,U+9996,U+9999,U+99AC,U+9A0E,U+9AA8,U+9AD8,U+9B3C,U+9B42,U+9CE5,U+9E7F,U+9EC4,U+9ED2,U+9F8D,U+FF01,U+FF08,U+FF09,U+FF1A,U+FF1D}@font-face{font-family:"M PLUS 1p";font-weight:400 600;src:url(mp50.woff2) format("woff2");unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+B2,U+BD,U+D7,U+2026,U+2212,U+3000,U+3001,U+3002,U+300C,U+300D,U+301C,U+3041,U+3042,U+3043,U+3044,U+3045,U+3046,U+3047,U+3048,U+3049,U+304A,U+304B,U+304C,U+304D,U+304E,U+304F,U+3050,U+3051,U+3052,U+3053,U+3054,U+3055,U+3056,U+3057,U+3058,U+3059,U+305A,U+305B,U+305C,U+305D,U+305E,U+305F,U+3060,U+3061,U+3062,U+3063,U+3064,U+3065,U+3066,U+3067,U+3068,U+3069,U+306A,U+306B,U+306C,U+306D,U+306E,U+306F,U+3070,U+3071,U+3072,U+3073,U+3074,U+3075,U+3076,U+3077,U+3078,U+3079,U+307A,U+307B,U+307C,U+307D,U+307E,U+307F,U+3080,U+3081,U+3082,U+3083,U+3084,U+3085,U+3086,U+3087,U+3088,U+3089,U+308A,U+308B,U+308C,U+308D,U+308E,U+308F,U+3090,U+3091,U+3092,U+3093,U+3094,U+3095,U+3096,U+3099,U+309A,U+309B,U+309C,U+309D,U+309E,U+309F,U+30A0,U+30A1,U+30A2,U+30A3,U+30A4,U+30A5,U+30A6,U+30A7,U+30A8,U+30A9,U+30AA,U+30AB,U+30AC,U+30AD,U+30AE,U+30AF,U+30B0,U+30B1,U+30B2,U+30B3,U+30B4,U+30B5,U+30B6,U+30B7,U+30B8,U+30B9,U+30BA,U+30BB,U+30BC,U+30BD,U+30BE,U+30BF,U+30C0,U+30C1,U+30C2,U+30C3,U+30C4,U+30C5,U+30C6,U+30C7,U+30C8,U+30C9,U+30CA,U+30CB,U+30CC,U+30CD,U+30CE,U+30CF,U+30D0,U+30D1,U+30D2,U+30D3,U+30D4,U+30D5,U+30D6,U+30D7,U+30D8,U+30D9,U+30DA,U+30DB,U+30DC,U+30DD,U+30DE,U+30DF,U+30E0,U+30E1,U+30E2,U+30E3,U+30E4,U+30E5,U+30E6,U+30E7,U+30E8,U+30E9,U+30EA,U+30EB,U+30EC,U+30ED,U+30EE,U+30EF,U+30F0,U+30F1,U+30F2,U+30F3,U+30F4,U+30F5,U+30F6,U+30F7,U+30F8,U+30F9,U+30FA,U+30FB,U+30FC,U+30FD,U+30FE,U+4E00,U+4E07,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E18,U+4E2D,U+4E3B,U+4E86,U+4E88,U+4E89,U+4E8B,U+4E92,U+4E94,U+4E95,U+4EA4,U+4EAC,U+4EBA,U+4ECF,U+4ED9,U+4EE3,U+4EE4,U+4EE5,U+4EF6,U+4F0A,U+4F0F,U+4F1A,U+4F4D,U+4F4F,U+4F50,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FC2,U+4FDD,U+500D,U+5012,U+5019,U+5024,U+5049,U+5074,U+5099,U+5104,U+512A,U+5143,U+5145,U+5146,U+5148,U+5149,U+5150,U+5165,U+5168,U+516D,U+5175,U+5178,U+5185,U+5186,U+518D,U+51FA,U+5203,U+5206,U+5207,U+5217,U+521D,U+5229,U+5236,U+523B,U+524D,U+5272,U+529B,U+52A0,U+52A9,U+52B9,U+52D5,U+52DD,U+52E2,U+5316,U+5317,U+533B,U+5343,U+534A,U+5357,U+5358,U+535A,U+5360,U+5370,U+53B3,U+53CE,U+53D6,U+53D7,U+53E3,U+53E4,U+53F0,U+53F3,U+5408,U+540C,U+540D,U+5411,U+5438,U+5439,U+547D,U+548C,U+54E1,U+5510,U+5546,U+554F,U+5668,U+56DE,U+56F2,U+56F3,U+56FA,U+56FD,U+571F,U+5727,U+5728,U+5730,U+5747,U+57A3,U+57CE,U+57FA,U+57FC,U+5802,U+5805,U+5831,U+5834,U+5857,U+5883,U+5897,U+58B3,U+58C1,U+58EB,U+5909,U+5916,U+591A,U+5922,U+5927,U+5929,U+592A,U+5931,U+5948,U+596A,U+597D,U+59CB,U+59EB,U+5A01,U+5A9B,U+5B50,U+5B57,U+5B58,U+5B66,U+5B87,U+5B88,U+5B8C,U+5B99,U+5B9A,U+5B9F,U+5BAE,U+5BBF,U+5BC6,U+5BCC,U+5BFA,U+5BFE,U+5C02,U+5C0A,U+5C0F,U+5C11,U+5C45,U+5C4A,U+5C4B,U+5C71,U+5C90,U+5CA1,U+5CA9,U+5CB8,U+5CF6,U+5D0E,U+5DDD,U+5DE5,U+5DE6,U+5DE8,U+5DEE,U+5E2F,U+5E4C,U+5E73,U+5E74,U+5E79,U+5E81,U+5E83,U+5E8A,U+5E8F,U+5E9C,U+5EA6,U+5EAB,U+5F15,U+5F31,U+5F37,U+5F53,U+5F62,U+5F71,U+5F85,U+5F8C,U+5FA9,U+5FB3,U+5FB4,U+5FC5,U+5FCD,U+5FD7,U+5FDC,U+6050,U+606F,U+6075,U+60C5,U+60F3,U+611B,U+614B,U+6210,U+6226,U+6238,U+623B,U+6240,U+624B,U+6253,U+6280,U+629E,U+62BC,U+6301,U+6307,U+639B,U+63A5,U+63CF,U+6469,U+6483,U+64CD,U+653B,U+6570,U+6575,U+6587,U+6599,U+65AD,U+65B0,U+65B9,U+65E5,U+65E9,U+660E,U+6613,U+6620,U+6625,U+6642,U+66A6,U+66F4,U+66F8,U+66FF,U+6700,U+6708,U+6709,U+6728,U+672A,U+672C,U+672D,U+6765,U+6771,U+677E,U+6797,U+679C,U+67A0,U+67FB,U+6803,U+6839,U+6843,U+68A8,U+68EE,U+696D,U+6A19,U+6A2A,U+6A4B,U+6A5F,U+6B21,U+6B4C,U+6B62,U+6B66,U+6B8A,U+6B8B,U+6BB5,U+6BCE,U+6C17,U+6C34,U+6C42,U+6C5F,U+6C7A,U+6C96,U+6CA2,U+6CBB,U+6CBF,U+6CC9,U+6CE2,U+6D25,U+6D5C,U+6D77,U+6D88,U+6E1B,U+6E21,U+6E29,U+6E2C,U+6E2F,U+6E56,U+6E80,U+6E96,U+6ECB,U+6F5F,U+706B,U+7070,U+70B9,U+7121,U+713C,U+7167,U+718A,U+71B1,U+7248,U+7269,U+7279,U+72B6,U+7387,U+7389,U+73FE,U+7403,U+7406,U+7409,U+751F,U+7523,U+7528,U+7530,U+7531,U+7532,U+7533,U+753A,U+753B,U+756A,U+767A,U+767D,U+767E,U+7684,U+76DB,U+76DF,U+76E4,U+76EE,U+76F4,U+76F8,U+770C,U+7740,U+77E2,U+77E5,U+77ED,U+77F3,U+7802,U+7814,U+7832,U+78BA,U+793A,U+793E,U+795E,U+796D,U+7981,U+798F,U+79CB,U+79D1,U+79D2,U+79FB,U+7A0E,U+7A2E,U+7A4D,U+7A76,U+7A7A,U+7ACB,U+7ADC,U+7B97,U+7BC4,U+7BC9,U+7C73,U+7CF8,U+7D00,U+7D04,U+7D0D,U+7D30,U+7D42,U+7D44,U+7D4C,U+7D50,U+7D71,U+7D75,U+7D9A,U+7DAD,U+7DCF,U+7DDA,U+7DE8,U+7E01,U+7E04,U+7E26,U+7F6E,U+7FA4,U+8005,U+8015,U+80FD,U+8108,U+8131,U+81EA,U+822A,U+8239,U+8266,U+826F,U+8272,U+8328,U+8336,U+843D,U+8449,U+84B8,U+85A9,U+85AC,U+884C,U+8853,U+8857,U+8868,U+88CF,U+88DC,U+88FD,U+897F,U+8981,U+8987,U+898B,U+89A7,U+89B3,U+89D2,U+89E3,U+8A08,U+8A18,U+8A2D,U+8A66,U+8A71,U+8A8D,U+8AAC,U+8AAD,U+8ABF,U+8B77,U+8C46,U+8C4A,U+8CA0,U+8CBB,U+8CBF,U+8CC0,U+8D64,U+8D77,U+8DB3,U+8DEF,U+8EAB,U+8ECA,U+8ECD,U+8FB2,U+8FBC,U+8FCE,U+8FD1,U+8FD4,U+9000,U+9001,U+9014,U+901F,U+9032,U+904A,U+904E,U+9053,U+9054,U+9055,U+9060,U+9063,U+9078,U+90A3,U+90CE,U+90E8,U+90F7,U+90FD,U+914D,U+91CC,U+91CD,U+91CE,U+91CF,U+91D1,U+91DD,U+9244,U+9280,U+9332,U+9577,U+9589,U+958B,U+9593,U+95A2,U+95A3,U+95D8,U+961C,U+962A,U+963F,U+9650,U+9662,U+9664,U+9678,U+968A,U+969B,U+96A0,U+96BB,U+96C6,U+96E2,U+96E3,U+96F2,U+96FB,U+9752,U+9759,U+9762,U+97F3,U+97FF,U+9806,U+9818,U+985E,U+98A8,U+98DB,U+990A,U+9996,U+9999,U+99AC,U+9A0E,U+9AA8,U+9AD8,U+9B3C,U+9B42,U+9CE5,U+9E7F,U+9EC4,U+9ED2,U+9F8D,U+FF01,U+FF08,U+FF09,U+FF0B,U+FF1A,U+FF1D}@font-face{font-family:"M PLUS 1p";font-weight:700 900;src:url(mp80.woff2) format("woff2");unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+B2,U+BD,U+D7,U+2026,U+2212,U+3000,U+3001,U+3002,U+300C,U+300D,U+301C,U+3041,U+3042,U+3043,U+3044,U+3045,U+3046,U+3047,U+3048,U+3049,U+304A,U+304B,U+304C,U+304D,U+304E,U+304F,U+3050,U+3051,U+3052,U+3053,U+3054,U+3055,U+3056,U+3057,U+3058,U+3059,U+305A,U+305B,U+305C,U+305D,U+305E,U+305F,U+3060,U+3061,U+3062,U+3063,U+3064,U+3065,U+3066,U+3067,U+3068,U+3069,U+306A,U+306B,U+306C,U+306D,U+306E,U+306F,U+3070,U+3071,U+3072,U+3073,U+3074,U+3075,U+3076,U+3077,U+3078,U+3079,U+307A,U+307B,U+307C,U+307D,U+307E,U+307F,U+3080,U+3081,U+3082,U+3083,U+3084,U+3085,U+3086,U+3087,U+3088,U+3089,U+308A,U+308B,U+308C,U+308D,U+308E,U+308F,U+3090,U+3091,U+3092,U+3093,U+3094,U+3095,U+3096,U+3099,U+309A,U+309B,U+309C,U+309D,U+309E,U+309F,U+30A0,U+30A1,U+30A2,U+30A3,U+30A4,U+30A5,U+30A6,U+30A7,U+30A8,U+30A9,U+30AA,U+30AB,U+30AC,U+30AD,U+30AE,U+30AF,U+30B0,U+30B1,U+30B2,U+30B3,U+30B4,U+30B5,U+30B6,U+30B7,U+30B8,U+30B9,U+30BA,U+30BB,U+30BC,U+30BD,U+30BE,U+30BF,U+30C0,U+30C1,U+30C2,U+30C3,U+30C4,U+30C5,U+30C6,U+30C7,U+30C8,U+30C9,U+30CA,U+30CB,U+30CC,U+30CD,U+30CE,U+30CF,U+30D0,U+30D1,U+30D2,U+30D3,U+30D4,U+30D5,U+30D6,U+30D7,U+30D8,U+30D9,U+30DA,U+30DB,U+30DC,U+30DD,U+30DE,U+30DF,U+30E0,U+30E1,U+30E2,U+30E3,U+30E4,U+30E5,U+30E6,U+30E7,U+30E8,U+30E9,U+30EA,U+30EB,U+30EC,U+30ED,U+30EE,U+30EF,U+30F0,U+30F1,U+30F2,U+30F3,U+30F4,U+30F5,U+30F6,U+30F7,U+30F8,U+30F9,U+30FA,U+30FB,U+30FC,U+30FD,U+30FE,U+4E00,U+4E07,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E18,U+4E2D,U+4E3B,U+4E86,U+4E88,U+4E89,U+4E8B,U+4E92,U+4E94,U+4E95,U+4EA4,U+4EAC,U+4EBA,U+4ECF,U+4ED9,U+4EE3,U+4EE4,U+4EE5,U+4EF6,U+4F0A,U+4F0F,U+4F1A,U+4F4D,U+4F4F,U+4F50,U+4F53,U+4F55,U+4F5C,U+4F7F,U+4F8B,U+4FC2,U+4FDD,U+500D,U+5012,U+5019,U+5024,U+5049,U+5074,U+5099,U+5104,U+512A,U+5143,U+5145,U+5146,U+5148,U+5149,U+5150,U+5165,U+5168,U+516D,U+5175,U+5178,U+5185,U+5186,U+518D,U+51FA,U+5203,U+5206,U+5207,U+5217,U+521D,U+5229,U+5236,U+523B,U+524D,U+5272,U+529B,U+52A0,U+52A9,U+52B9,U+52D5,U+52DD,U+52E2,U+5316,U+5317,U+533B,U+5343,U+534A,U+5357,U+5358,U+535A,U+5360,U+5370,U+53B3,U+53CE,U+53D6,U+53D7,U+53E3,U+53E4,U+53F0,U+53F3,U+5408,U+540C,U+540D,U+5411,U+5438,U+5439,U+547D,U+548C,U+54E1,U+5510,U+5546,U+554F,U+5668,U+56DE,U+56F2,U+56F3,U+56FA,U+56FD,U+571F,U+5727,U+5728,U+5730,U+5747,U+57A3,U+57CE,U+57FA,U+57FC,U+5802,U+5805,U+5831,U+5834,U+5857,U+5883,U+5897,U+58B3,U+58C1,U+58EB,U+5909,U+5916,U+591A,U+5922,U+5927,U+5929,U+592A,U+5931,U+5948,U+596A,U+597D,U+59CB,U+59EB,U+5A01,U+5A9B,U+5B50,U+5B57,U+5B58,U+5B66,U+5B87,U+5B88,U+5B8C,U+5B99,U+5B9A,U+5B9F,U+5BAE,U+5BBF,U+5BC6,U+5BCC,U+5BFA,U+5BFE,U+5C02,U+5C0A,U+5C0F,U+5C11,U+5C45,U+5C4A,U+5C4B,U+5C71,U+5C90,U+5CA1,U+5CA9,U+5CB8,U+5CF6,U+5D0E,U+5DDD,U+5DE5,U+5DE6,U+5DE8,U+5DEE,U+5E2F,U+5E4C,U+5E73,U+5E74,U+5E79,U+5E81,U+5E83,U+5E8A,U+5E8F,U+5E9C,U+5EA6,U+5EAB,U+5F15,U+5F31,U+5F37,U+5F53,U+5F62,U+5F71,U+5F85,U+5F8C,U+5FA9,U+5FB3,U+5FB4,U+5FC5,U+5FCD,U+5FD7,U+5FDC,U+6050,U+606F,U+6075,U+60C5,U+60F3,U+611B,U+614B,U+6210,U+6226,U+6238,U+623B,U+6240,U+624B,U+6253,U+6280,U+629E,U+62BC,U+6301,U+6307,U+639B,U+63A5,U+63CF,U+6469,U+6483,U+64CD,U+653B,U+6570,U+6575,U+6587,U+6599,U+65AD,U+65B0,U+65B9,U+65E5,U+65E9,U+660E,U+6613,U+6620,U+6625,U+6642,U+66A6,U+66F4,U+66F8,U+66FF,U+6700,U+6708,U+6709,U+6728,U+672A,U+672C,U+672D,U+6765,U+6771,U+677E,U+6797,U+679C,U+67A0,U+67FB,U+6803,U+6839,U+6843,U+68A8,U+68EE,U+696D,U+6A19,U+6A2A,U+6A4B,U+6A5F,U+6B21,U+6B4C,U+6B62,U+6B66,U+6B8A,U+6B8B,U+6BB5,U+6BCE,U+6C17,U+6C34,U+6C42,U+6C5F,U+6C7A,U+6C96,U+6CA2,U+6CBB,U+6CBF,U+6CC9,U+6CE2,U+6D25,U+6D5C,U+6D77,U+6D88,U+6E1B,U+6E21,U+6E29,U+6E2C,U+6E2F,U+6E56,U+6E80,U+6E96,U+6ECB,U+6F5F,U+706B,U+7070,U+70B9,U+7121,U+713C,U+7167,U+718A,U+71B1,U+7248,U+7269,U+7279,U+72B6,U+7387,U+7389,U+73FE,U+7403,U+7406,U+7409,U+751F,U+7523,U+7528,U+7530,U+7531,U+7532,U+7533,U+753A,U+753B,U+756A,U+767A,U+767D,U+767E,U+7684,U+76DB,U+76DF,U+76E4,U+76EE,U+76F4,U+76F8,U+770C,U+7740,U+77E2,U+77E5,U+77ED,U+77F3,U+7802,U+7814,U+7832,U+78BA,U+793A,U+793E,U+795E,U+796D,U+7981,U+798F,U+79CB,U+79D1,U+79D2,U+79FB,U+7A0E,U+7A2E,U+7A4D,U+7A76,U+7A7A,U+7ACB,U+7ADC,U+7B97,U+7BC4,U+7BC9,U+7C73,U+7CF8,U+7D00,U+7D04,U+7D0D,U+7D30,U+7D42,U+7D44,U+7D4C,U+7D50,U+7D71,U+7D75,U+7D9A,U+7DAD,U+7DCF,U+7DDA,U+7DE8,U+7E01,U+7E04,U+7E26,U+7F6E,U+7FA4,U+8005,U+8015,U+80FD,U+8108,U+8131,U+81EA,U+822A,U+8239,U+8266,U+826F,U+8272,U+8328,U+8336,U+843D,U+8449,U+84B8,U+85A9,U+85AC,U+884C,U+8853,U+8857,U+8868,U+88CF,U+88DC,U+88FD,U+897F,U+8981,U+8987,U+898B,U+89A7,U+89B3,U+89D2,U+89E3,U+8A08,U+8A18,U+8A2D,U+8A66,U+8A71,U+8A8D,U+8AAC,U+8AAD,U+8ABF,U+8B77,U+8C46,U+8C4A,U+8CA0,U+8CBB,U+8CBF,U+8CC0,U+8D64,U+8D77,U+8DB3,U+8DEF,U+8EAB,U+8ECA,U+8ECD,U+8FB2,U+8FBC,U+8FCE,U+8FD1,U+8FD4,U+9000,U+9001,U+9014,U+901F,U+9032,U+904A,U+904E,U+9053,U+9054,U+9055,U+9060,U+9063,U+9078,U+90A3,U+90CE,U+90E8,U+90F7,U+90FD,U+914D,U+91CC,U+91CD,U+91CE,U+91CF,U+91D1,U+91DD,U+9244,U+9280,U+9332,U+9577,U+9589,U+958B,U+9593,U+95A2,U+95A3,U+95D8,U+961C,U+962A,U+963F,U+9650,U+9662,U+9664,U+9678,U+968A,U+969B,U+96A0,U+96BB,U+96C6,U+96E2,U+96E3,U+96F2,U+96FB,U+9752,U+9759,U+9762,U+97F3,U+97FF,U+9806,U+9818,U+985E,U+98A8,U+98DB,U+990A,U+9996,U+9999,U+99AC,U+9A0E,U+9AA8,U+9AD8,U+9B3C,U+9B42,U+9CE5,U+9E7F,U+9EC4,U+9ED2,U+9F8D,U+FF01,U+FF08,U+FF09,U+FF0B,U+FF1A,U+FF1D}</style>
+<script>
+window.GAMEV=9;
+// アプリ用。戻るボタン：開いている小窓があれば閉じる。なければ保存してアプリを裏に回す
+window.appBack=()=>{const d=document.querySelector("dialog[open]");if(d){d.close();return true}window.appSave?.();return false};
+</script>
+<style>
+:root{color-scheme:light;--sea:#123c58;--deep:#0c2c42;--ink:#13222b;--paper:#fff;--red:#d9271c;--sun:#ffd83a;--line:#c9d6dd;--soft:#e4edf1;--sub:#465a66}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:500 16px/1.45 "M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;background:var(--soft);font-weight:800;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:disabled{background:#eef2f4;color:#6b7d87;cursor:default}
+.go{background:var(--red);color:#fff}.go:disabled{background:#f3dcd9;color:#96605b}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,.cap{font-family:"Dela Gothic One","M PLUS 1p",sans-serif;font-weight:800;font-synthesis:none;line-height:1.1;margin:0}
+p{margin:0}
+[hidden]{display:none!important}
+
+/* 画面の骨組み：縦長は上に見出し・下に操作、横長は左に全部まとめて右を地図にする */
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;pointer-events:none}
+#ui>*{pointer-events:auto;width:100%}
+#top{background:var(--deep);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:grid;gap:6px}
+#hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#hd h1{font-size:clamp(17px,4.8vw,24px)}#hd b{font-size:14px;font-weight:800;white-space:nowrap;margin-left:auto}#hd{align-items:center}#hd h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vicB{min-height:32px;padding:2px 10px;font-size:14px;background:var(--sun);color:var(--ink);white-space:nowrap;margin-block:-2px}
+#share{display:flex;height:28px;border-radius:7px;overflow:hidden;background:#24506b}
+#share span{background:var(--c);color:var(--t);overflow:hidden;white-space:nowrap;text-align:center;font-size:13px;font-weight:800;line-height:28px;box-shadow:inset -1px 0 #0c2c42}
+#share .me{min-width:6px}
+#stage{position:fixed;pointer-events:none;overflow:hidden}
+.panel{background:var(--paper);border-radius:16px 16px 0 0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;max-width:760px}
+#board{background:var(--paper);padding:10px 12px 0;max-width:760px;border-radius:16px 16px 0 0;list-style:none;margin:auto 0 0;display:grid;gap:4px}
+#board:not([hidden])+.panel,#board:not([hidden])~#hud{border-radius:0}
+#board li{display:grid;grid-template-columns:1.6em 4.6em minmax(0,1fr) 4.2em;gap:6px;align-items:center;font-size:14px;font-weight:800;line-height:22px}
+#board i{display:block;height:14px;border-radius:4px;background:var(--c);min-width:3px}
+#board span:last-child{text-align:right}#board .me{color:var(--red)}
+.side #ui{right:auto;width:400px;background:var(--deep);justify-content:flex-start}
+.side.low #ui{width:350px;overflow-y:auto}
+.side #board{flex:0 1 auto;overflow:hidden;min-height:0;margin:0;border-radius:0;background:none;color:#fff;padding:4px 12px 10px}.side #board .me{color:#ff9a90}
+.side .panel{margin-top:auto;border-radius:16px 16px 0 0!important}
+.side.low #board,.side.low #share,.side.low #hd:has(#left:not(:empty)) h1{display:none}.side #board{flex:none}
+
+/* 地図の上に重ねるもの */
+#cap{position:absolute;left:8px;right:8px;top:10px;text-align:center;font-size:clamp(20px,5.4vw,34px);color:#fff;paint-order:stroke;-webkit-text-stroke:6px #10212b;text-wrap:balance}
+#cap.fall{color:#ff3d30;-webkit-text-stroke-color:#fff}
+#cap.show{animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(1.35);opacity:0}}
+#feed{position:absolute;left:8px;display:grid;gap:3px;justify-items:start;list-style:none;margin:0;padding:0;font-size:13px;line-height:1.3;font-weight:800;color:#fff}
+#feed li{background:#0c2c42d9;border-radius:6px;padding:3px 8px;border-left:4px solid #6f93a8}
+#feed .fall{border-color:#ff5a4d}#feed .mine{border-color:var(--sun);color:#ffe88a}
+#big{position:absolute;inset:0;display:grid;place-items:center;font-size:min(30vw,190px);color:#fff;-webkit-text-stroke:14px #10212b;paint-order:stroke}
+#tools{position:absolute;right:8px;bottom:8px;width:188px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;pointer-events:auto}
+#tools button{width:44px;padding:0;background:#0c2c42e6;color:#fff;font-size:13px;border-radius:9px}
+#tools [aria-pressed=true]{background:#fff;color:var(--ink)}
+#tools #menuB{width:68px}
+
+/* 操作パネル */
+.row{display:flex;gap:8px;align-items:center}.row>.f{flex:1}
+.panel select,dialog input{height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;width:100%}
+.panel label{font-size:14px;font-weight:800;flex:1}
+.note{font-size:13px;color:var(--sub)}
+summary{cursor:pointer;min-height:28px}
+#facts{background:#eef4f7;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.4}#facts p+p{margin-top:2px}
+#facts b{font-size:16px;font-weight:800}
+.bar{position:relative;height:30px;border-radius:8px;background:#dbe5ea;overflow:hidden;font-size:15px;font-weight:800;line-height:30px;white-space:nowrap}
+.bar i{position:absolute;inset:0 auto 0 0;background:#f0a59e}.bar span{position:relative;display:flex;justify-content:space-between;padding:0 10px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#tabs button{position:relative;padding:8px 0}#tabs [aria-selected=true]{background:var(--ink);color:#fff}
+#tabs .can::after{content:"";position:absolute;width:9px;height:9px;border-radius:9px;background:#f08c00;margin:3px 0 0 4px}
+#war{display:grid;gap:8px}
+#tgt{font-size:14px;line-height:1.4;display:grid;gap:4px}
+#tgt.on{background:#fff6cf;border-radius:10px;padding:5px 5px 5px 10px}
+#tgt .h{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}#tgt .h b{font-size:17px;font-weight:800}
+#tgt .odds{font-weight:800}#tgt .tag{font-weight:800;font-size:13px}
+input[type=range]{accent-color:var(--red);height:36px;flex:1;width:100%;margin:0}
+#pctB{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:10px}#pctB button{background:none;padding:2px;line-height:1.2;font-size:14px}#pctB button{min-height:40px}#pctB small{display:block;font-size:13px;font-weight:500}#pctB [aria-pressed=true]{background:var(--ink);color:#fff}
+#todo{font-size:15px;font-weight:800;line-height:1.35;border-left:5px solid var(--sun);padding-left:8px}#todo.bad{border-color:var(--red);color:var(--red)}
+#turn{display:flex;gap:8px}#turn #grd,#spd{flex:1;min-width:86px;padding:4px;white-space:nowrap}#next{flex:2;background:var(--sun);font-size:19px;min-height:52px;box-shadow:0 3px 0 #a47d00}#next:active{transform:translateY(2px);box-shadow:0 1px 0 #a47d00}#next.on{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}#next.pick{background:#6fd0ff;box-shadow:0 3px 0 #1b6f9c}#next:disabled{background:#9fb2bd;color:var(--ink);box-shadow:none}
+.tag{border-radius:6px;padding:1px 8px;color:#fff;background:#51626d}.tag.g{background:#1d7a44}.tag.b{background:#b3261b}
+#clr{margin-left:auto;flex:none;width:44px;min-height:36px;padding:0;background:#fff}#tgt small{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+#upd.go2,#menuB.go2{background:var(--sun)!important;color:var(--ink)!important}#ways{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#ways button{color:#51626d}#ways button::before{content:"×";margin-right:5px}#ways [aria-pressed=true]{background:#0b6f9c;color:#fff}#ways [aria-pressed=true]::before{content:"✓"}
+#pickT em{display:inline-block;font-style:normal;font-size:13px;font-weight:800;background:var(--sun);color:var(--ink);border-radius:5px;padding:0 6px}
+#menuDlg button{width:100%;margin-top:8px}.how{margin:10px 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}.how b{font-weight:800}.how li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}.how i{display:grid;place-items:center;width:34px;height:26px;border-radius:6px;font-style:normal;font-weight:800;background:var(--sun)}
+#acts{display:flex;gap:6px}#acts button{flex:1;padding:4px 2px;line-height:1.2;font-size:15px;min-height:46px}#acts .go{flex:1.4;font-size:18px}#acts small{display:block;font-size:13px;font-weight:500}
+#grd[aria-pressed=true]{background:#0b6f9c;color:#fff}
+#shop,#arms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#shop p{grid-column:1/-1;align-self:center}
+#shop [data-g]{background:var(--soft)!important}#shop [data-g][aria-pressed=true]{background:#5b3a99!important;color:#fff}
+#tech{display:grid;gap:6px;grid-template-rows:auto 1fr auto}#techNow{background:#e3f1fb;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.35}#techNow b{font-size:16px;font-weight:800}
+#techNow .bar{height:12px;margin-top:4px}#techNow .bar i{background:#2f8fce}
+#pickT{display:flex;gap:6px}#pickT button{flex:1;padding:4px;font-size:13px;line-height:1.35;background:#cfe8fa;font-weight:500}#pickT button[aria-pressed=true]{background:#12618f;color:#fff}#pickT b{display:block;font-size:15px;font-weight:800}
+#treeB{background:var(--ink);color:#fff}
+#tree{position:relative;width:1056px;height:290px}#tree svg{position:absolute;inset:0}#treeW{overflow-x:auto;margin:10px -16px;padding:0 16px}
+#tree button,#tree h3{position:absolute;width:156px;margin:0}#tree h3{font-size:14px;font-weight:800;text-align:center;top:0}
+#tree button{height:76px;padding:4px;line-height:1.3;font-size:13px;font-weight:500;background:#e6ebee;color:#51626d}#tree button b{display:block;font-size:15px;font-weight:800}
+#tree .open{background:#cfe8fa;color:var(--ink);box-shadow:inset 0 0 0 2px #2f8fce}#tree .done{background:#12618f;color:#fff}#tree .now{background:var(--sun);color:var(--ink)}
+.vic{display:grid;gap:10px}.vic h3{margin:0 0 3px;font-size:15px;font-weight:800}.vic h3 small{font-weight:500;font-size:13px;opacity:.8}
+.vic p{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.4em;gap:6px;align-items:center;font-size:13px;font-weight:800;line-height:20px}.vic p i{height:12px;border-radius:4px;background:var(--c);display:block;min-width:3px}.vic p span:last-child{text-align:right}
+.siteL{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;font-size:13px;line-height:1.35}.siteL b{font-size:15px;font-weight:800;display:block}.siteL li{border-left:8px solid var(--c);padding:2px 8px;background:#f1f5f7;border-radius:6px}
+#vicSide{display:none}.side:not(.low) #vicSide:not([hidden]){display:grid;color:#fff;padding:6px 12px 10px;overflow:hidden;flex:none}
+#work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}#work p{grid-column:1/-1}#work button{padding:4px;line-height:1.35;font-size:13px;font-weight:500;background:#e6dcf7}#work button:disabled{background:#eef2f4}#work button b{display:block;font-size:15px;font-weight:800}
+.adv{display:flex;gap:6px;align-items:center}.adv small{font-size:13px;font-weight:800;line-height:1.2;color:var(--sub)}.adv button{flex:1 1 auto;padding:4px 2px;font-size:14px;font-weight:500;background:#fff;box-shadow:inset 0 0 0 2px var(--red);white-space:nowrap}.adv b{font-weight:800}
+#cont{background:var(--sun);width:100%}#cont small{display:block;font-size:13px;font-weight:500}
+#chM{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:10px}#chM button{background:none;padding:4px 2px;min-height:44px}#chM [aria-pressed=true]{background:var(--ink);color:#fff}
+#endC{position:relative;touch-action:pan-y}#endC svg{display:block;width:100%;overflow:visible}#endC text{font:500 12px "M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;fill:#465a66}#endC .n{font-size:13px;font-weight:800;fill:#13222b;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#endR{font-size:13px;font-weight:800;display:flex;flex-wrap:wrap;gap:2px 10px;min-height:20px}#endR span{white-space:nowrap}#endR i{display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--c);margin-right:4px;vertical-align:middle}
+#arms{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr 1fr}#armT{grid-column:1/-1;font-size:14px;color:var(--ink)}
+#shop button,#arms button{padding:4px;line-height:1.35;font-size:13px;background:#ffeaa0}#arms button{background:#ffd9c2}
+#shop button:disabled,#arms button:disabled{background:#eef2f4}
+#shop b,#arms b{display:block;font-size:15px;font-weight:800}#shop span,#arms span{font-weight:500;display:block;white-space:pre-line}
+#offer{background:#d9f3ff;border-radius:10px;padding:4px 4px 4px 12px}
+#rk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;line-height:1.3;font-weight:800}
+#rk div{border-radius:8px;padding:4px 0;background:#eef3f5;border-top:5px solid var(--c)}#rk small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+#rk .on{background:var(--c);color:#fff}#rk .on small{color:#fff}
+#abOn[aria-pressed=true]{background:#0b6f9c;color:#fff}#setup .row button{padding-inline:6px;white-space:nowrap}
+#ctl,#ctl .l{display:grid;gap:8px}#more[open]{display:grid;gap:8px}#more>*+*{margin-top:8px}
+dialog{border:0;border-radius:18px;padding:16px;width:min(560px,calc(100vw - 20px));max-height:88dvh;color:var(--ink);background:#fff}
+dialog::backdrop{background:#0b2535bb}
+#vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+#vals label{font-size:14px;font-weight:800}
+.foot{position:sticky;bottom:-16px;background:#fff;padding:10px 0}
+#abUl{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;font-size:14px}#abUl b{font-weight:800;font-size:16px;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="日本地図の戦場"></canvas>
+<div id="stage">
+  <ol id="feed" aria-label="できごと"></ol>
+  <div id="cap" class="cap" aria-live="polite"></div>
+  <div id="big" class="cap" hidden></div>
+  <div id="tools">
+    <button id="mine">自分</button><button id="fit">全体</button><button id="menuB">メニュー</button>
+  </div>
+</div>
+<div id="ui">
+<header id="top"><div id="hd"><h1 id="title">都道府県バトル</h1><b id="left"></b><button id="vicB" hidden>勝ち方</button></div><div id="share" aria-label="土地の割合" hidden></div></header>
+<ol id="board" aria-label="土地の広さの順位" hidden></ol>
+<div id="vicSide" class="vic" hidden></div>
+<section class="panel" id="setup">
+  <button id="cont" hidden></button>
+  <div class="row">
+    <label for="who">県<select id="who"></select></label>
+    <label for="lvl">難しさ<select id="lvl"><option value="3">とてもやさしい</option><option value="0">やさしい</option><option value="1">ふつう</option><option value="2">むずかしい</option></select></label>
+  </div>
+  <div id="facts"></div>
+  <div class="row"><b style="font-size:14px;white-space:nowrap">勝ち方</b><div id="ways" class="f" role="group" aria-label="使う勝ち方"><button data-w="land">制覇</button><button data-w="science">科学</button><button data-w="culture">文化</button></div></div>
+  <div class="row"><button id="play" class="go" style="font-size:19px;min-height:52px;flex:2.6">この県で戦う</button><button id="howB" style="flex:1;min-height:52px">遊び方</button></div>
+  <details id="more"><summary>くわしい設定</summary>
+  <p class="note" id="lvlN"></p>
+  <div class="row"><label for="data">兵力のもと<select id="data">
+      <option value="pop">人口</option><option value="gdp">GDP</option><option value="area">面積</option><option value="even">全員互角</option><option value="rand">ランダム</option><option value="mine">自作する</option></select></label>
+  <button id="edit" hidden>数値を編集</button></div>
+  <div class="row"><button id="abOn" class="f" aria-pressed="true"></button><button id="abList" class="f">能力一覧</button></div>
+  <button id="watch" style="width:100%">予想して観戦</button>
+  <p class="note">データの出典：人口は2020年国勢調査、GDPは2023年度の県内総生産。成長ランクは土地と人口の割合の平均。地図は地球地図日本（国土地理院）を加工。<br>ゲームの版：9</p>
+  </details>
+</section>
+<section class="panel" id="hud" hidden>
+  <div id="offer" class="row" hidden><b class="f" id="offerT"></b><button id="yes" class="go">受ける</button><button id="no">断る</button></div>
+  <div id="rk" aria-label="成長ランクごとの県の数"></div>
+  <p class="note" id="rkN"></p>
+  <p id="todo" aria-live="polite"></p>
+  <div id="ctl">
+    <div class="l">
+      <div class="bar" id="bar"><i></i><span><b id="barT"></b><b id="atkT"></b></span></div>
+      <div id="tabs" role="tablist"><button role="tab" data-t="tech">技術</button><button role="tab" data-t="shop">強化</button><button role="tab" data-t="work">偉業</button><button role="tab" data-t="arms">兵器</button></div>
+    </div>
+    <div class="r">
+      <div id="war">
+        <div id="tgt"></div>
+        <input id="pct" type="hidden" value="40"><div id="pctB" role="group" aria-label="送る兵の量"></div>
+        <div id="acts"><button id="atk" class="go"></button><button id="rep"></button><button id="sea"></button><button id="ally"></button></div>
+      </div>
+      <div id="tech" hidden><div id="techNow"></div><div id="pickT"></div><button id="treeB">技術ツリーを見る</button></div>
+      <div id="shop" hidden><button data-k="hire"><b></b><span></span></button><button data-k="gdp"><b></b><span></span></button><button data-k="wpn"><b></b><span></span></button><button data-k="wall"><b></b><span></span></button><p class="note" id="govT"></p><button data-g="war"><b></b><span></span></button><button data-g="trade"><b></b><span></span></button><button data-g="study"><b></b><span></span></button><button data-g="art"><b></b><span></span></button></div>
+      <div id="work" hidden></div>
+      <div id="arms" hidden><p id="armT"></p><button data-k="gun"><b></b><span></span></button><button data-k="tank"><b></b><span></span></button><button data-k="jet"><b></b><span></span></button><button data-k="msl"><b></b><span></span></button></div>
+    </div>
+  </div>
+  <div id="turn"><button id="grd" aria-pressed="false">守る</button><button id="next">進める</button><button id="spd" aria-label="速さを変える"></button></div>
+</section>
+<section class="panel" id="end" hidden>
+  <h2 id="endH" style="font-size:28px"></h2><p id="endP"></p>
+  <div id="chM" role="group" aria-label="グラフの種類"><button data-m="0">土地</button><button data-m="1">兵力</button><button data-m="2">お金</button><button data-m="3">生産力</button></div>
+  <div id="endC"></div><p id="endR"></p>
+  <button id="more1" class="go" style="font-size:18px;min-height:52px">このまま続ける</button>
+  <div class="row"><button id="again" class="f">もう一回</button><button id="back" class="f">設定にもどる</button></div>
+</section>
+</div>
+<dialog id="dlg"><form id="frm">
+  <h2 style="font-size:22px;margin-bottom:10px">兵力を自分で決める</h2>
+  <label for="ttl" style="font-weight:800;font-size:14px">バトルのタイトル<input id="ttl" maxlength="24" placeholder="例：温泉の数＝兵力でバトル"></label>
+  <div id="vals"></div>
+  <div class="row foot"><button type="button" id="cancel" class="f">閉じる</button><button class="f go">保存する</button></div>
+</form></dialog>
+<dialog id="treeDlg" style="width:min(1100px,calc(100vw - 20px))"><h2 style="font-size:22px">技術ツリー</h2><p class="note" id="treeN"></p><div id="treeW"><div id="tree"></div></div><button id="treeX" class="go" style="width:100%">閉じる</button></dialog>
+<dialog id="vicDlg" style="width:min(720px,calc(100vw - 20px))"><h2 style="font-size:22px;margin-bottom:10px">勝ち方</h2><div class="vic" id="vicAll"></div><h2 style="font-size:18px;margin-top:16px">名所</h2><p class="note">その場所の土地を持つ国に、効果と文化力（10秒で+16）が入ります。</p><ul id="siteL" class="siteL"></ul><h2 style="font-size:18px;margin-top:16px">偉業</h2><p class="note">全国で1つずつ。先に完成させた県のものになり、その県を倒すと引きつげます。</p><ul id="wonL" class="siteL"></ul><div class="foot"><button id="vicX" class="go" style="width:100%">閉じる</button></div></dialog>
+<dialog id="menuDlg" style="width:min(340px,calc(100vw - 20px))"><h2 style="font-size:22px">メニュー</h2><button id="menuHow">遊び方</button><button id="snd"></button><button id="autoT"></button><button id="upd" hidden></button><button id="quit">ゲームをやめる<small style="display:block;font-weight:500">「続きから」で再開できます</small></button><button id="menuX" class="go">閉じる</button></dialog>
+<dialog id="howDlg"><h2 style="font-size:22px">遊び方</h2><ul class="how">
+<li><i>1</i><span><b>相手をえらぶ</b>　「おすすめの相手」か、地図の県をタップ。</span></li>
+<li><i>2</i><span><b>兵の量を決めて攻撃</b>　「有利」な相手から。<b>倒すまで攻撃</b>なら、兵が戻るたびに自動で攻め続けます。</span></li>
+<li><i>3</i><span><b>止める・進める</b>　いつでも止められます。止めたままでも攻撃や強化を命令できます。</span></li>
+<li><i>4</i><span><b>技術をえらぶ</b>　選べるようになると自動で止まり、えらぶとまた動き出します。メニューで「おまかせ」にもできます。</span></li></ul>
+<p>兵が減ったら無理に攻めず、技術や強化で力をためよう。ボタンに出る<b style="color:#c06f00">オレンジの点</b>は、いま使えるものがある印です。</p>
+<h2 style="font-size:18px;margin-top:14px">地図の見方</h2><ul class="how">
+<li><i style="background:#d9271c;box-shadow:inset 0 0 0 3px #fff,0 0 0 1px #93a3ad"></i><span>赤で<b>白いふち</b>：あなたの土地</span></li>
+<li><i style="background:#d9271c"></i><span>赤で<b>ふちなし</b>：同盟中の県。攻め合いません</span></li>
+<li><i style="background:#8fb7d8;box-shadow:inset 0 0 0 3px #ffd83a,0 0 0 1px #93a3ad"></i><span><b>黄色のふち</b>：えらんでいる相手</span></li>
+<li><i style="background:#8fb7d8"></i><span>ほかの県も、<b>同盟どうしは同じ色</b>になります</span></li>
+<li><i style="background:#123c58;color:#ffd83a">⛩</i><span><b>鳥居</b>：名所。持つと効果と文化力が入ります</span></li></ul>
+<div class="foot"><button id="howX" class="go" style="width:100%">閉じる</button></div></dialog>
+<dialog id="abDlg"><h2 style="font-size:22px">47都道府県の特殊能力</h2><ul id="abUl"></ul><div class="foot"><button id="abX" class="go" style="width:100%">閉じる</button></div></dialog>
+
+<script id="sim">
+// ===== ゲームのルール（画面とは無関係。ここの数値を変えるとバランスが変わる） =====
+const W=360,H=440,N=47;
+const RLE="0.2p9 1.2 0.9h 1.1 0.g 1.3 0.9g 1.1 0.b 1.8 0.9g 1.1 0.b 1.a 0.9e 1.1 0.b 1.b 0.9d 1.1 0.b 1.c 0.9f 1.2 0.6 1.e 0.9d 1.4 0.5 1.f 0.9d 1.3 0.5 1.g 0.9c 1.3 0.6 1.f 0.9l 1.g 0.9l 1.h 0.9j 1.h 0.9j 1.i 0.9j 1.h 0.9j 1.i 0.9i 1.j 0.9i 1.i 0.9i 1.j 0.9h 1.k 0.9g 1.l 0.9f 1.m 0.9e 1.n 0.9d 1.o 0.9c 1.p 0.9b 1.r 0.1l 1.3 0.7k 1.t 0.1j 1.5 0.7j 1.v 0.1h 1.a 0.7d 1.x 0.1f 1.8 0.7g 1.y 0.11 1.1 0.c 1.7 0.7g 1.11 0.y 1.2 0.b 1.7 0.7i 1.12 0.v 1.3 0.a 1.4 0.7m 1.15 0.r 1.3 0.a 1.5 0.7m 1.18 0.n 1.4 0.9 1.4 0.7o 1.1d 0.h 1.4 0.9 1.4 0.7p 1.1f 0.e 1.5 0.9 1.3 0.7q 1.1f 0.c 1.6 0.9 1.4 0.2j 2f.1 0.55 1.1g 0.c 1.5 0.9 1.4 0.2k 2f.2 0.54 1.1i 0.8 1.7 0.8 1.4 0.2k 2f.4 0.53 1.1w 0.8 1.4 0.2l 2f.4 0.52 1.1x 0.7 1.3 0.2m 2f.5 0.4z 1.20 0.6 1.3 0.2m 2f.6 0.4y 1.20 0.7 1.3 0.26 2f.3 0.c 2f.6 0.4z 1.20 0.7 1.3 0.27 2f.2 0.2 2f.1 0.1 2f.1 0.6 2f.7 0.4y 1.22 0.8 1.1 0.2b 2f.5 0.3 2f.7 0.4z 1.23 0.2j 2f.6 0.2 2f.7 0.50 1.23 0.2h 2f.6 0.2 2f.7 0.51 1.23 0.2i 2f.c 0.53 1.24 0.2j 2f.8 0.55 1.24 0.2l 2f.6 0.55 1.24 0.2l 2f.6 0.56 1.23 0.2j 2f.4 0.5a 1.24 0.6 1.4 0.27 2f.5 0.4r 1.2 0.h 1.24 0.5 1.4 0.26 2f.6 0.4q 1.5 0.g 1.25 0.3 1.2 0.28 2f.6 0.4r 1.6 0.e 1.2a 0.28 2f.6 0.4s 1.8 0.3 1.2 0.6 1.2b 0.25 2f.5 0.4w 1.e 0.4 1.2b 0.26 2f.5 0.4x 1.2n 0.2b 2f.6 0.4x 1.2j 0.2f 2f.5 0.4y 1.2j 0.2e 2f.6 0.4x 1.2b 0.2 1.4 0.2g 2f.4 0.1 2f.2 0.4w 1.20 0.3 1.8 0.3 1.2 0.2i 2f.2 0.3 2f.1 0.4u 1.20 0.7 1.3 0.1 1.2 0.2m 2f.3 0.4y 1.1y 0.2z 2f.4 0.4y 1.1y 0.2z 2f.5 0.4x 1.1y 0.30 2f.5 0.4u 1.2 0.1 1.1w 0.31 2f.5 0.4u 1.1z 0.32 2f.7 0.4r 1.1z 0.34 2f.6 0.4o 1.21 0.35 2f.5 0.4o 1.z 0.2 1.10 0.36 2f.3 0.4q 1.g 0.1 1.f 0.8 1.w 0.37 2f.3 0.4q 1.c 0.6 1.c 0.b 1.v 0.80 1.b 0.8 1.a 0.d 1.t 0.81 1.a 0.a 1.7 0.i 1.p 0.82 1.a 0.b 1.4 0.m 1.n 0.82 1.9 0.c 1.4 0.n 1.l 0.82 1.a 0.d 1.2 0.p 1.k 0.82 1.a 0.16 1.h 0.83 1.a 0.17 1.g 0.7w 1.3 0.5 1.b 0.18 1.d 0.7w 1.2 0.7 1.b 0.19 1.c 0.7v 1.2 0.8 1.c 0.3 1.1 0.15 1.9 0.7w 1.2 0.a 1.f 0.17 1.6 0.89 1.e 0.18 1.5 0.89 1.f 0.19 1.2 0.8b 1.f 0.18 1.2 0.8b 1.g 0.9k 1.i 0.9i 1.k 0.9f 1.b 0.1 1.a 0.9e 1.a 0.2 1.8 0.9f 1.b 0.6 1.3 0.9f 1.a 0.9q 1.9 0.9r 1.9 0.9r 1.9 0.9r 1.9 0.9 2.1 0.9i 1.5 0.c 2.2 0.9h 1.4 0.c 2.5 0.9i 1.1 0.c 2.6 0.5 2.1 0.9n 2.9 0.2 2.2 0.9n 2.d 0.9n 2.c 0.9f 2.1 0.7 2.8 0.1 2.4 0.9f 2.2 0.1 2.2 0.3 2.7 0.3 2.3 0.9f 2.6 0.2 2.3 0.7 2.3 0.9d 2.8 0.c 2.3 0.9e 2.7 0.b 2.4 0.9f 2.6 0.b 2.4 0.9e 2.7 0.4 2.1 0.6 2.4 0.9e 2.7 0.4 2.3 0.4 2.4 0.9e 2.8 0.3 2.4 0.2 2.5 0.9e 2.8 0.3 2.5 0.1 2.5 0.9e 2.9 0.1 2.c 0.9d 2.n 0.99 2.1 0.1 2.p 0.98 2.s 0.97 2.u 0.95 2.v 0.95 2.v 0.96 2.v 0.95 2.x 0.93 2.h 5.1 2.g 0.92 2.2 5.3 2.1 5.5 2.5 5.2 2.g 3.1 0.92 5.k 2.b 3.3 0.93 5.j 2.8 3.2 2.1 3.4 0.92 5.i 2.5 3.b 0.92 5.i 2.3 3.e 0.90 5.j 2.2 3.f 0.90 5.i 3.i 0.90 5.h 3.k 0.8z 5.h 3.j 0.8z 5.i 3.j 0.8z 5.i 3.k 0.8x 5.j 3.m 0.8s 5.m 3.m 0.8s 5.m 3.m 0.8s 5.3 0.2 5.g 3.n 0.8y 5.f 3.n 0.8y 5.g 3.m 0.8y 5.f 3.n 0.8y 5.f 3.n 0.8y 5.f 3.n 0.8y 5.f 3.o 0.8x 5.e 3.p 0.8x 5.e 3.q 0.8w 5.e 3.p 0.8x 5.d 3.r 0.8w 5.d 3.q 0.8x 5.c 3.q 0.8x 5.e 3.p 0.8x 5.e 3.p 0.8w 5.g 3.n 0.8w 5.i 3.n 0.8v 5.i 3.m 0.8w 5.h 3.m 0.8x 6.4 5.d 3.n 0.8w 6.5 5.d 3.l 0.8w 6.a 5.9 3.k 0.8x 6.c 5.6 3.e 4.3 0.1 3.1 0.8z 6.c 5.6 4.2 3.c 4.4 3.1 0.8y 6.e 5.4 4.5 3.a 4.4 0.8z 6.f 4.c 3.6 4.4 0.8z 6.g 4.a 3.7 4.2 0.90 6.h 4.b 3.2 4.5 0.90 6.j 4.i 0.8y 6.j 4.j 0.8y 6.j 4.h 0.8z 6.j 4.j 0.8y 6.k 4.h 0.8y f.1 6.j 4.j 0.8x f.4 6.h 4.i 0.8w f.5 6.h 4.i 0.8w f.5 6.h 4.h 0.8x f.5 6.g 4.d 0.4 4.2 0.8w f.7 6.e 4.a 0.1 4.1 0.5 4.2 0.8c f.2 0.h f.9 6.c 4.c 0.7 4.2 0.8a f.2 0.i f.9 6.c 4.a 0.9 4.1 0.8a f.3 0.i f.8 6.d 4.a 0.8j f.4 0.i f.5 6.g 4.9 0.8k f.3 0.i f.6 6.f 4.a 0.8j f.4 0.i f.6 6.f 4.a 0.8j f.7 0.e f.7 6.c 4.c 0.8k f.6 0.e f.8 6.c 4.c 0.8m f.4 0.c f.9 6.d 4.c 0.8l f.4 0.b f.b 6.d 7.4 4.9 0.8k f.3 0.a f.d 6.d 7.7 4.4 7.2 0.8j f.3 0.a f.f 6.c 7.8 4.3 7.2 0.8i f.2 0.b f.h 7.4 6.7 7.8 4.3 7.3 0.8t f.h 7.6 6.5 7.f 0.8t f.g 7.r 0.8s f.h 7.r 0.8s f.g 7.s 0.8s f.g 7.t 0.8q f.h 7.t 0.7y 11.1 0.q f.i 7.t 0.7v 11.5 0.o f.g 7.w 0.7u 11.6 0.o f.d 7.z 0.7q 11.1 0.1 11.6 0.p f.d 7.10 0.7o 11.a 0.p f.d 7.10 0.7n 11.b 0.n f.f 7.10 0.7n 11.9 0.o f.g 7.z 0.7o 11.8 0.o f.g 7.10 0.7o 11.7 0.o f.i 7.z 0.7n 11.5 0.n f.n 7.y 0.7o 11.7 0.j f.o 7.b 9.5 7.i 0.7o 11.5 0.1 11.1 0.h f.q 7.a 9.8 7.g 0.7o 11.7 0.f f.s 7.8 9.a 7.g 0.7p 11.6 0.d f.e 14.3 f.9 a.2 f.2 7.6 9.d 7.f 0.7p 11.6 0.9 10.3 f.e 14.4 f.7 a.5 f.1 7.4 9.f 7.e 0.7q 11.3 10.3 0.7 10.6 f.c 14.5 f.7 a.7 7.2 9.g 8.1 7.b 0.7s 11.3 10.2 0.8 10.6 f.3 14.3 f.5 14.7 f.6 a.8 9.h 8.2 7.5 8.2 7.2 0.7t 11.2 10.3 0.8 10.6 f.2 14.4 f.1 14.c f.4 a.9 9.h 8.3 7.3 8.5 0.7s 11.3 10.4 0.6 10.7 f.2 14.h f.3 a.a 9.i 8.9 0.7t 11.3 10.i 14.i f.2 a.b 9.h 8.a 0.7t 11.2 10.j 14.h a.e 9.i 8.9 0.7s 11.3 10.j 14.f a.f 9.i 8.9 0.7s 11.4 10.j 14.e a.g 9.i 8.9 0.7s 11.4 10.i 14.e a.k 9.f 8.9 0.7r 11.5 10.h 14.f a.k 9.f 8.8 0.7r 11.6 10.h 14.e a.k 9.g 8.8 0.7q 11.7 10.h 14.e a.k 9.g 8.8 0.7q 11.7 10.7 15.3 10.1 15.1 10.4 14.f a.k 9.f 8.9 0.7p 11.8 10.6 15.8 10.1 14.l a.e 9.e 8.b 0.7n 11.a 10.5 15.b 14.k a.e 9.c 8.d 0.5z 20.2 0.1l 11.b 10.1 15.2 10.1 15.d 14.j a.f 9.a 8.d 0.5z 20.4 0.1j 12.2 11.a 15.g 14.j a.h 9.7 8.e 0.60 20.4 0.1i 12.4 11.a 15.e 14.k a.a b.5 a.6 9.3 8.f 0.60 20.3 0.1h 12.5 11.9 15.f 14.l a.8 b.8 a.1 b.3 8.i 0.7k 12.7 11.7 15.f 14.k a.9 b.c 8.i 0.5v 20.3 0.1l 12.b 11.3 15.g 14.l a.6 b.f 8.h 0.5v 20.4 0.1k 12.c 11.1 12.1 15.h 14.k a.4 b.i c.1 8.g 0.7h 12.f 15.h 14.k a.3 b.k 8.g 0.7h 12.f 15.g 14.m b.m c.1 8.f 0.7h 12.f 15.f 14.g 13.2 14.6 b.l c.2 8.f 0.7g 12.g 15.d 14.h 13.2 14.1 13.2 14.3 b.m c.2 8.9 c.3 8.2 0.7g 12.g 15.b 14.h 13.b b.3 d.2 b.g c.5 8.4 c.6 8.2 0.7g 12.f 15.a 14.h 13.f d.7 b.b c.g 8.1 0.7h 12.a 15.1 12.1 15.d 14.g 13.f d.8 b.5 d.5 c.h 8.1 0.6x 1a.3 0.e 12.1 0.1 12.5 15.m 14.f 13.f d.h c.i 8.1 0.6v 1a.5 0.c 12.2 0.1 12.4 15.n 14.e 13.h d.h c.i 0.6k 1c.1 0.4 1c.1 0.3 1a.7 0.d 12.3 19.2 12.1 15.o 14.d 13.i d.f c.f 0.6m 1c.9 1a.8 0.d 12.4 19.3 15.o 14.d 16.1 13.h e.2 d.6 e.1 d.6 c.1 0.2 c.b 0.5x 20.1 0.n 1f.2 1c.9 1a.8 0.3 1a.1 0.7 12.7 19.3 15.n 14.d 16.1 13.h e.5 d.2 e.4 d.3 0.5 c.9 0.5x 20.5 0.i 1f.5 1c.9 1a.7 0.2 1a.2 12.1 0.3 12.8 19.5 15.o 14.b 16.2 13.h e.6 d.1 e.4 d.3 0.5 c.8 0.5v 20.7 1f.1 0.4 1f.5 0.2 1f.c 1c.c 1a.8 12.1 0.1 12.2 0.1 12.6 19.7 15.o 14.a 16.2 13.g e.e 0.5 c.8 0.5u 20.a 1f.2 0.1 1f.k 1c.c 1a.8 12.9 19.9 15.o 14.a 16.2 13.e e.f 0.5 c.9 0.5s 20.d 1f.m 1c.c 1a.9 12.7 19.b 15.n 14.a 16.2 13.6 16.1 13.6 e.f 0.4 c.a 0.5t 20.d 1f.n 1c.8 1a.c 12.5 19.d 15.a 17.1 15.c 14.a 16.2 13.6 16.2 13.5 16.2 e.d 0.4 c.a 0.5t 20.d 1f.n 1c.8 1a.h 19.c 15.7 17.6 15.b 14.9 16.3 13.6 16.9 e.d 0.3 c.b 0.5t 20.d 1f.5 21.4 1f.3 21.2 1f.9 1c.9 1a.h 19.b 15.7 17.6 15.a 14.9 16.6 13.3 16.a e.7 0.2 e.4 0.3 c.c 0.5q 20.f 1f.5 21.b 1f.7 1c.a 1a.g 19.b 15.6 17.9 15.2 17.2 15.3 17.1 14.7 16.9 13.3 16.9 e.4 0.7 e.3 0.2 c.b 0.5q 20.d 1f.7 21.c 1f.4 21.1 1c.f 1a.d 19.b 15.1 18.2 15.3 17.h 14.2 17.1 14.3 16.a 13.3 16.9 e.3 0.9 e.2 0.3 c.a 0.5o 20.f 1f.6 21.i 1c.g 1a.c 19.c 18.3 15.2 17.m 16.c 13.1 16.a e.3 0.9 e.1 0.3 c.b 0.5o 20.f 1f.5 21.j 1c.i 1a.a 19.c 18.4 17.n 16.o e.2 0.9 e.1 0.3 c.a 0.5o 20.g 1f.4 21.j 1c.l 1a.8 19.c 18.5 17.l 16.g 0.4 16.6 0.e c.6 0.5r 20.b 22.8 21.l 1c.k 1a.9 19.c 18.6 17.k 16.f 0.6 16.5 0.e c.5 0.5r 20.b 22.a 21.j 1c.l 1a.9 19.c 18.6 17.j 16.g 0.5 16.6 0.e c.4 0.5q 20.c 22.b 21.j 1c.l 1b.2 1a.7 19.b 18.6 0.2 17.i 16.g 0.4 16.7 0.d c.4 0.5q 20.c 22.c 21.j 1c.m 1b.2 1a.1 1b.1 1a.5 19.a 18.5 0.3 17.h 16.f 0.6 16.8 0.c c.4 0.5p 20.c 22.d 21.j 1c.m 1b.5 1a.4 19.9 18.6 0.3 17.g 16.e 0.8 16.8 0.d c.2 0.5p 20.e 22.c 21.i 1c.n 1b.5 1a.5 19.3 18.b 0.3 17.g 16.e 0.8 16.7 0.65 20.c 22.f 21.i 1c.m 1b.6 1a.6 19.1 18.a 0.5 17.d 16.g 0.8 16.7 0.64 20.6 22.m 21.j 1c.l 1b.6 1a.6 18.a 0.6 17.1 0.2 17.4 0.2 17.3 16.g 0.9 16.6 0.6 d.1 0.5x 20.6 22.n 21.j 1c.2 0.6 1c.e 1b.5 1a.6 18.a 0.6 17.2 0.7 17.3 16.f 0.a 16.5 0.7 d.2 0.4k 2a.1 0.1a 20.6 22.o 21.j 0.a 1c.b 1b.5 1d.8 18.9 0.7 17.1 0.5 17.5 16.f 0.a 16.5 0.7 d.2 0.4j 2a.3 0.15 23.1 20.9 22.p 21.g 0.e 1c.6 0.2 1b.6 1d.8 18.9 0.a 17.1 0.1 17.6 0.4 16.4 0.1 16.5 0.b 16.5 0.4r 2a.3 0.15 23.3 20.8 22.o 21.g 0.o 1b.5 1d.8 18.9 0.9 17.5 0.h 16.2 0.b 16.2 0.4s 2a.4 0.14 23.4 20.8 22.p 21.e 0.g 1c.1 0.8 1b.5 1d.7 18.c 0.7 17.1 0.5t 2a.3 0.13 23.5 20.7 22.r 21.b 0.4 25.2 0.b 1c.2 0.7 1b.6 1d.a 18.b 0.5y 2a.3 0.14 23.4 20.7 22.s 21.3 0.1 21.6 0.3 25.4 0.a 1c.2 0.8 1b.6 1d.b 18.d 0.5v 2a.3 0.13 23.5 20.7 23.1 22.r 21.2 0.4 21.1 0.1 21.1 0.6 25.2 0.9 1c.3 0.7 1b.7 1d.a 18.e 0.5v 2a.3 0.u 23.3 0.1 23.2 0.1 23.9 20.4 23.2 22.q 0.q 1c.3 0.8 1b.7 1d.8 18.h 0.5u 2a.3 0.v 23.f 20.4 23.2 22.p 0.a 25.2 0.2 25.2 0.b 1c.3 0.7 1b.7 1e.1 1d.8 18.g 0.5v 2a.3 0.t 23.h 20.4 23.2 22.5 0.2 22.f 0.1 22.1 0.a 25.9 0.8 1c.4 0.5 1b.5 1e.5 1d.8 18.g 0.5u 2a.4 0.s 23.p 22.4 0.2 22.7 0.2 22.1 0.2 22.3 0.b 25.a 0.7 1c.6 0.2 1e.1 1b.2 1e.9 1d.8 18.g 0.5t 2a.3 0.v 23.o 22.4 0.1 22.8 0.1 22.2 26.2 22.1 26.2 0.a 25.d 0.5 1c.6 0.2 1e.d 1d.8 18.9 0.3 18.2 0.5u 2a.3 0.v 23.p 22.1 0.3 22.2 0.1 22.3 0.3 22.1 0.1 26.4 0.9 25.g 24.4 0.1 1c.3 0.5 1e.b 1d.9 18.6 0.62 2a.3 0.v 23.q 0.3 22.3 0.2 22.4 0.3 26.2 0.a 25.b 24.2 25.1 24.1 25.1 24.4 0.a 1e.9 1d.9 18.5 0.64 2a.2 0.v 23.r 0.4 22.2 0.9 26.1 0.b 25.a 24.9 0.a 1e.9 1d.a 18.4 0.66 2a.1 0.v 23.r 0.4 22.3 0.6 26.2 0.c 25.4 24.2 25.2 24.b 0.a 1e.9 1d.a 18.4 0.73 23.q 0.c 26.4 0.b 25.2 24.h 0.a 1e.9 1d.a 18.3 0.74 23.2 0.2 23.a 0.3 23.9 0.b 26.5 0.a 26.2 24.i 0.a 1e.a 1d.7 18.6 0.73 23.1 0.4 23.4 0.8 23.9 0.a 26.6 0.4 26.8 24.j 0.8 1e.b 1d.6 1e.1 18.6 0.6z 28.3 0.1 23.1 28.1 0.3 23.3 0.c 23.4 0.1 23.2 0.1 23.2 0.6 26.i 24.k 0.7 1e.b 1d.5 1e.1 18.6 0.6z 28.7 0.k 23.2 0.1 23.4 0.5 26.k 24.k 0.7 1e.b 1d.1 1e.1 1d.1 1e.2 18.5 0.6i 2a.1 0.f 28.a 0.l 23.2 0.a 26.g 27.4 24.k 0.8 1e.e 18.4 0.6j 2a.2 0.d 28.b 0.x 26.b 27.c 24.1 27.2 24.d 0.a 1e.d 18.3 0.6j 2a.3 0.d 28.b 0.x 26.9 27.h 24.b 0.d 1e.d 18.2 0.6j 2a.3 0.d 28.b 0.w 26.a 27.i 24.9 0.g 1e.c 18.1 0.6y 28.d 0.a 2c.1 0.k 26.9 27.k 24.7 0.g 1e.d 0.6v 28.1 0.3 28.d 0.8 2c.4 0.h 26.b 27.l 24.5 0.i 1e.c 0.6u 28.3 0.2 28.f 2c.2 0.3 2c.6 0.e 26.c 27.m 24.4 0.j 1e.b 0.6u 28.l 2c.b 0.e 26.c 27.m 24.3 0.l 1e.a 0.6p 29.3 0.3 28.k 2c.b 0.d 26.d 27.o 0.o 1e.7 0.6q 29.3 0.1 28.i 2c.f 0.b 26.e 27.b 0.7 27.7 0.r 1e.3 0.6p 2a.1 29.b 28.b 2c.g 0.d 26.8 27.d 0.9 27.6 0.u 1e.1 0.6l 2a.1 0.3 2a.2 29.b 28.1 29.2 28.7 2c.f 0.e 26.9 27.b 0.c 27.4 0.7f 2a.4 0.1 2a.2 29.e 28.6 2c.f 0.f 26.9 27.9 0.e 27.4 0.7e 2a.7 29.e 28.7 2c.d 0.h 26.a 27.7 0.g 27.2 0.7f 2a.2 0.1 2a.4 29.d 28.8 2c.d 0.j 26.7 27.8 0.h 27.1 0.7f 2a.8 29.b 28.9 2c.k 0.c 26.6 27.9 0.7w 2a.2 0.2 2a.5 29.a 28.a 2c.k 0.c 26.5 27.a 0.81 2a.5 29.7 0.1 29.1 28.a 2c.3 2b.2 2c.e 0.c 26.5 27.a 0.83 2a.5 29.5 0.4 28.5 2b.3 28.1 2c.3 2b.3 2c.e 0.b 26.4 27.a 0.84 2a.5 29.4 0.5 28.3 2b.7 2c.2 2b.3 2c.f 0.a 26.4 27.9 0.7t 2a.1 0.9 2a.4 0.2 2a.2 29.4 0.4 28.2 2b.9 2c.1 2b.4 2c.f 0.8 26.5 27.9 0.7s 2a.5 0.7 2a.4 0.2 2a.2 29.3 0.4 28.2 2b.e 2c.e 0.b 26.4 27.6 0.7u 2a.3 0.9 2a.4 0.2 2a.4 29.2 0.4 2b.g 2c.e 0.a 26.4 27.6 0.7t 2a.3 0.a 2a.4 0.2 2a.5 0.5 2b.g 2c.f 0.8 26.2 0.1 26.1 27.7 0.7s 2a.4 0.b 2a.3 0.2 2a.4 0.7 2b.f 2c.e 0.e 27.6 0.7r 2a.2 0.1 2a.1 0.c 2a.d 0.4 2b.f 2c.d 0.d 27.6 0.7r 2a.2 0.h 2a.c 0.4 2b.d 2d.5 2c.4 2d.2 2c.3 0.d 27.7 0.7n 2a.1 0.1 2a.2 0.i 2a.5 0.3 2a.4 0.4 2b.d 2d.5 2c.1 2d.5 2c.1 0.h 27.2 0.2 27.1 0.7n 2a.4 0.j 2a.2 0.5 2a.3 0.5 2b.c 2d.d 0.89 2a.4 0.i 2a.3 0.4 2a.4 0.4 2b.c 2d.d 0.89 2a.6 0.h 2a.2 0.5 2a.3 0.3 2b.d 2d.d 0.8a 2a.4 0.j 2a.1 0.7 2a.1 0.3 2b.2 0.2 2b.a 2d.d 0.99 2b.2 0.1 2b.a 2d.c 0.94 2b.3 0.3 2b.2 0.2 2b.9 2d.e 0.93 2b.3 0.1 2b.4 0.2 2b.9 2d.e 0.92 2b.9 0.2 2b.9 2d.d 0.93 2b.9 0.1 2b.b 2d.c 0.93 2b.5 0.1 2b.1 0.3 2b.c 2d.a 0.94 2b.4 0.2 2b.1 0.2 2b.d 2d.a 0.94 2b.3 0.6 2b.c 2d.a 0.95 2b.2 0.1 2e.1 0.4 2b.d 2d.a 0.95 2b.2 2e.2 0.3 2b.f 2d.9 0.97 2e.2 0.3 2e.1 2b.3 2e.2 2b.7 2d.b 0.98 2e.b 2b.3 2d.d 0.9a 2e.a 2d.g 0.9a 2e.b 2d.f 0.9a 2e.c 2d.e 0.9a 2e.c 2d.d 0.9c 2e.d 2d.b 0.9b 2e.e 2d.b 0.9b 2e.e 2d.b 0.9b 2e.e 2d.b 0.9b 2e.g 2d.9 0.9c 2e.8 0.1 2e.6 2d.9 0.9d 2e.6 0.4 2e.4 2d.9 0.9e 2e.5 0.1 2e.1 0.2 2e.7 2d.6 0.9e 2e.7 0.1 2e.9 2d.4 0.9f 2e.4 0.2 2e.b 2d.4 0.9e 2e.5 0.3 2e.9 2d.5 0.9e 2e.5 0.3 2e.9 2d.4 0.9c 2e.1 0.1 2e.6 0.4 2e.6 0.3 2d.3 0.9c 2e.8 0.4 2e.6 0.4 2d.2 0.9d 2e.7 0.5 2e.5 0.9j 2e.8 0.4 2e.6 0.9i 2e.9 0.3 2e.6 0.9o 2e.3 0.2 2e.6 0.9p 2e.3 0.2 2e.5 0.9v 2e.4 0.9v 2e.4 0.9v 2e.3 0.9x 2e.1 0.1e6 2e.1 0.9z 2e.2 0.9y 2e.1 0.9y 2e.2 0.9y 2e.2 0.9y 2e.2 0.9y 2e.2 0.9x 2e.2 0.9y 2e.2 0.9q 2e.1 0.6 2e.2 0.9q 2e.3 0.5 2e.3 0.9o 2e.5 0.4 2e.2 0.9p 2e.5 0.9v 2e.5 0.9v 2e.4 0.eyv";
+const NAMES="北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県".split(",");
+const DATA={
+ pop:[5224614,1237984,1210534,2301996,959502,1068027,1833152,2867009,1933146,1939110,7344765,6284480,14047594,9237337,2201272,1034814,1132526,766863,809974,2048011,1978742,3633202,7542415,1770254,1413610,2578087,8837685,5465002,1324473,922584,553407,671126,1888432,2799702,1342059,719559,950244,1334841,691527,5135214,811442,1312317,1738301,1123852,1069576,1588256,1467480].map(n=>n/1e4), // 2020年国勢調査（人→万人）
+
+ gdp:[215042,46244,48973,100509,37396,47650,83950,147355,98279,98988,258867,221749,1250185,373313,94622,50645,48711,39542,36789,90369,83862,191182,460911,89955,73625,115104,449924,239895,39550,40107,19930,29610,82600,126081,67254,34514,40941,52647,24535,212387,34363,49905,67237,50887,39853,64160,46430], // 令和5年度 県内総生産（名目・億円）
+ area:[83424,9646,15275,7282,11638,9323,13784,6097,6408,6362,3798,5158,2194,2416,12584,4248,4186,4191,4465,13562,10621,7777,5173,5774,4017,4612,1905,8401,3691,4725,3507,6708,7115,8479,6113,4147,1877,5676,7104,4987,2441,4131,7409,6341,7735,9187,2282]};
+const RULE={
+  startMin:5000,startAdd:22000,   // はじめの兵力（最弱〜最強）
+  strGrow:.2,                     // もとの兵力が多い県ほど兵が増えやすい度合い
+  wideAtk:1.5,wideMax:.6,         // 土地ボーナス：全国の10%を持つと攻撃力+15%、最大+60%
+  perCell:90,                     // 領土1マスで養える兵（平均）
+  smallBonus:.7,                  // 大きいほど、せまい県の土地が豊かで広い県はやせている
+  perMan:150,                     // 人口モード：1万人あたりの内部の兵力（表示は本物の人口）
+  occupy:1,                      // 人口モード：占領した土地の人口のうち、兵力の上限に入る割合
+  densMid:100,densPow:.5,strGrowReal:-.8,slowReal:.1, // 人口モード用：密度の差をやわらげ、人口の少ない県ほど回復を速く、序盤はゆっくり
+  hokkaido:.35,                   // 北海道は広すぎるので、1マスで養える兵をさらに減らす
+  slowStart:.25,                  // 開始直後の進軍の速さ（約20秒かけて1倍になる）
+  grow:.13,                       // 兵の増える速さ
+  neutralCost:9,                  // 空き地1マスを取るコスト
+  allyTime:28,                    // 同盟の長さ（秒）
+  boatSpeed:1.3,
+  guardDef:2,guardLoss:.4,guardGrow:.7, // 「守る」中の守備力・失う兵・兵の増え方の倍率
+  tireFrom:120                    // この秒数から守りが弱くなり決着に向かう
+};
+// ===== 県ごとのパッシブ能力（1が標準。数値を変えると説明文も自動で変わる） =====
+const BASE={atk:1,def:1,home:1,grow:1,cap:1,start:1,speed:1,boat:1,land:1,fleet:3,ally:1,charm:0,pact:1,loss:1,loot:.3,guard:1,giant:1,tax:1,early:1,late:1,small:1,hurt:1,sci:1,cul:1};
+const ABIL=[
+ ["試される大地",{home:1.2}],["ねぶたの熱気",{atk:1.2}],["わんこそば",{grow:1.25}],["伊達の騎馬隊",{speed:1.3,atk:1.1}],["なまはげの威圧",{def:1.25}],["さくらんぼの春",{early:1.3}],["会津の守り",{home:1.5}],
+ ["納豆のねばり",{loss:.7}],["日光の加護",{guard:1.3}],["からっ風",{speed:1.4}],["ベッドタウン",{grow:1.15}],["夢の国",{charm:.3,ally:1.5}],["首都の守り",{home:1.2,ally:1.3}],["黒船の港",{boat:1.5}],
+ ["米どころ",{cap:1.2}],["立山の壁",{def:1.25}],["加賀百万石",{cap:1.25}],["恐竜パワー",{atk:1.25}],["風林火山",{atk:1.15,speed:1.2}],["日本の屋根",{def:1.25}],["関の刃物",{atk:1.2}],["お茶でひと息",{grow:1.15}],["ものづくり",{tax:1.25}],
+ ["伊賀の忍び",{giant:1.35}],["びわ湖の恵み",{grow:1.25}],["千年の都",{home:1.4}],["商人魂",{tax:1.15}],["姫路の名城",{guard:1.3}],["大仏の加護",{loss:.65}],["熊野水軍",{boat:1.5,land:1.3}],
+ ["砂丘の足止め",{def:1.35}],["縁結び",{charm:.3,ally:1.6,grow:1.15}],["桃太郎の鬼退治",{giant:1.3}],["三本の矢",{pact:1.4}],["維新の志",{late:1.4}],
+ ["阿波おどり",{small:1.5}],["うどんパワー",{grow:1.25}],["来島水軍",{boat:1.3,land:1.4}],["龍馬の船出",{boat:1.6,fleet:5,atk:1.1}],
+ ["祭りの勢い",{speed:1.2,atk:1.1}],["有田の堅焼き",{def:1.25}],["出島の交易",{charm:.2,pact:1.25,boat:1.3}],["熊本の石垣",{guard:1.4}],["温泉で回復",{hurt:1.6}],["神話の国",{late:1.4}],["薩摩の気合",{atk:1.08}],["琉球の風",{boat:1.6,land:1.3}]];
+const pc=v=>(v>=1?"+":"−")+Math.round(Math.abs(v-1)*100)+"%";
+const TXT={sci:v=>"科学力"+pc(v),cul:v=>"文化力"+pc(v),tax:v=>"税収"+pc(v),atk:v=>"攻撃力"+pc(v),def:v=>"守備力"+pc(v),home:v=>"もとの県内での守備力"+pc(v),grow:v=>"兵の増える速さ"+pc(v),cap:v=>"兵力の上限"+pc(v),start:v=>"はじめの兵力"+pc(v),speed:v=>"進軍の速さ"+pc(v),boat:v=>"船の速さ"+pc(v),land:v=>"上陸する兵"+pc(v),fleet:v=>`船を${v}隻まで出せる`,ally:v=>"同盟の長さ"+pc(v),charm:()=>"同盟を受けてもらいやすい",pact:v=>"同盟中、兵の増える速さ"+pc(v),loss:v=>"攻められて失う兵"+pc(v),loot:v=>`倒した県の残り兵を${v*100}%吸収（標準30%）`,guard:v=>"「守る」中の守備力さらに"+pc(v),giant:v=>"自分より兵が多い相手への攻撃力"+pc(v),early:v=>"最初の85秒、兵の増える速さ"+pc(v),late:v=>"2分半たってから、兵の増える速さ"+pc(v),small:v=>"領土が全国の4%未満のとき、兵の増える速さ"+pc(v),hurt:v=>"攻められている間、兵の増える速さ"+pc(v)};
+const fxText=o=>Object.entries(o).map(([k,v])=>k==="fleet"?`船+${v}隻`:TXT[k](v)).join("、");
+const abilText=i=>Object.entries(ABIL[i-1][1]).map(([k,v])=>TXT[k](v)).join("、");
+// ===== 成長ランク（成長度＝全国に占める土地の割合と人口の割合の平均。見た目だけで強さには影響しない） =====
+const RANKS=[{name:"集落",min:0,col:"#7b8991"},{name:"城下町",min:.01,col:"#2f8f4b"},{name:"大名",min:.03,col:"#2473c4"},{name:"強国",min:.07,col:"#8344cc"},{name:"覇者",min:.15,col:"#d4521a"},{name:"天下人",min:.35,col:"#b98500"}];
+// ===== お金（単位は億円） =====
+const TEMPO=.7; // ゲーム全体の速さ。小さいほどゆっくり
+const ECO={
+  tax:.1,year:60,          // 持っている土地のGDPの10%が、60秒（＝1年）かけて入る
+  startSec:10,             // はじめの所持金＝収入の何秒分か
+  hire:.15,hirePrice:80,hireBig:.6,   // 徴兵：兵力上限の15%を補充、1万人80億円（兵力上限270万が基準。大きい県ほど人件費が高い）
+  base:500,rate:.05,up:1.6,max:5, // 強化の値段＝(500億円＋GDPの5%)×1.6^レベル
+  gdp:.1,wpn:.08,wall:.08, // 1レベルあたり：GDP+10%、攻撃力+8%、守備力+8%
+  trade:.15,loot:.5        // 同盟中の貿易で収入+15%、倒した県の所持金の半分をもらう
+};
+// ===== 文明レベルと兵器 =====
+const CIV={names:["古代","戦国時代","近代","現代","宇宙時代"],power:.05}; // 時代が1つ進むごとに攻撃力・守備力+5%
+// ===== ターンと3つの勝ち方 =====
+const TURN=3;                 // 1ターン＝シミュレーション内の3秒
+const WIN={land:.8,culture:4500}; // 制覇：土地の80%、文化：たまった文化力。科学は「月へ行く宇宙船」の完成
+// ===== 難しさ（あなたにだけ効く） grow:兵の増え方 safe:こちらから攻めない限り攻められないターン数 aim:ねらわれやすさ weak:弱さにつけこまれる度合いの上限 help:もとの兵力が少ない県ほど攻撃・守備を強くする度合い =====
+const LEVEL=[{name:"やさしい",grow:1.5,safe:10,aim:.45,weak:1.5,help:1.5},{name:"ふつう",grow:1.15,safe:5,aim:.8,weak:2,help:1},{name:"むずかしい",grow:1,safe:0,aim:1.2,weak:99,help:0},{name:"とてもやさしい",grow:2,safe:20,aim:.25,weak:1,help:2.5}];
+const YEARS=[[1,-299],[20,800],[38,1600],[60,1900],[90,2030]]; // ターン数と年代の対応（この間はなめらかに進む）
+const yearOf=n=>{for(let i=1;i<YEARS.length;i++){const[a,x]=YEARS[i-1],[b,y]=YEARS[i];if(n<=b)return Math.round(x+(y-x)*(n-a)/(b-a))}return 2030+n-90};
+// ===== 技術ツリー（col:時代の列 row:段 req:先に必要な技術 civ:時代が進む） =====
+const TECH={
+  farm:{name:"農耕",col:0,row:0,req:[],fx:{grow:1.08}},
+  write:{name:"文字",col:0,row:1,req:[],fx:{sci:1.15}},
+  sail:{name:"航海術",col:0,row:2,req:[],fx:{boat:1.25,fleet:1}},
+  iron:{name:"製鉄",col:1,row:0,req:["farm"],fx:{atk:1.1}},
+  gun:{name:"火薬",col:1,row:1,req:["write"],civ:2,arm:"gun",fx:{}},
+  castle:{name:"築城",col:1,row:2,req:["sail"],fx:{def:1.12}},
+  rail:{name:"鉄道",col:2,row:0,req:["iron"],fx:{speed:1.2}},
+  steam:{name:"蒸気機関",col:2,row:1,req:["gun"],civ:3,arm:"tank",fx:{}},
+  bank:{name:"銀行",col:2,row:2,req:["castle"],fx:{tax:1.25}},
+  med:{name:"医学",col:3,row:0,req:["rail"],fx:{grow:1.15}},
+  fly:{name:"航空機",col:3,row:1,req:["steam"],civ:4,arm:"jet",fx:{}},
+  elec:{name:"電気",col:3,row:2,req:["bank"],fx:{sci:1.3,tax:1.1}},
+  robo:{name:"ロボット",col:4,row:0,req:["med"],fx:{atk:1.12,def:1.1}},
+  rocket:{name:"ロケット",col:4,row:1,req:["fly"],civ:5,arm:"msl",fx:{}},
+  net:{name:"インターネット",col:4,row:2,req:["elec"],fx:{sci:1.2,cul:1.4}},
+  ship:{name:"月へ行く宇宙船",col:5,row:1,req:["rocket","net"],win:1,fx:{}}};
+const TCOST=[80,150,250,380,540,2000];
+// ===== 国の方針（いつでも1つ選べる。変えたら5ターンは変えられない） =====
+const GOV={war:{name:"武力",fx:{atk:1.12}},trade:{name:"商い",fx:{tax:1.25}},study:{name:"学問",fx:{sci:1.25}},art:{name:"文化",fx:{cul:1.35,def:1.05}}},GOVCD=15;
+// ===== 名所：その場所を持っている国に効果と文化力が入る。奪い合いになる =====
+const SITES=[
+  {name:"知床",cell:15803,fx:{grow:1.08}},
+  {name:"中尊寺金色堂",cell:61085,fx:{tax:1.12}},
+  {name:"佐渡金山",cell:69670,fx:{tax:1.2}},
+  {name:"日光東照宮",cell:81216,fx:{def:1.08}},
+  {name:"スカイツリー",cell:90580,fx:{sci:1.15}},
+  {name:"富士山",cell:93799,fx:{cul:1.3}},
+  {name:"白川郷",cell:85483,fx:{grow:1.1}},
+  {name:"金閣寺",cell:96260,fx:{cul:1.3}},
+  {name:"奈良の大仏",cell:99502,fx:{def:1.08}},
+  {name:"姫路城",cell:98040,fx:{guard:1.25}},
+  {name:"出雲大社",cell:92961,fx:{ally:1.4,grow:1.05}},
+  {name:"厳島神社",cell:102674,fx:{boat:1.3,land:1.15}},
+  {name:"道後温泉",cell:106643,fx:{hurt:1.3}},
+  {name:"軍艦島",cell:117745,fx:{tax:1.15}},
+  {name:"熊本城",cell:115962,fx:{def:1.08}},
+  {name:"種子島宇宙センター",cell:137567,fx:{sci:1.25}},
+  {name:"首里城",cell:19508,fx:{cul:1.25}}];
+// ===== 偉業：全国で1つずつ。必要な技術を研究して、先に完成させた県のものになる。県を倒すと引きつぐ =====
+const WONDER={
+  kofun:{name:"巨大古墳",req:"farm",fx:{cul:1.2}},
+  tera:{name:"寺子屋",req:"write",fx:{sci:1.15}},
+  kento:{name:"遣唐使",req:"sail",fx:{sci:1.08,boat:1.25}},
+  kaido:{name:"五街道",req:"iron",fx:{speed:1.15,tax:1.08}},
+  shiro:{name:"天下の名城",req:"castle",fx:{def:1.12}},
+  seishi:{name:"製糸工場",req:"steam",fx:{tax:1.2}},
+  shinkan:{name:"新幹線",req:"rail",fx:{speed:1.2,grow:1.05}},
+  banpaku:{name:"万国博覧会",req:"elec",fx:{cul:1.35,tax:1.08}}};
+const WCUL=3,WBASE=800,WRATE=.06; // 偉業1つの文化力（1ターンあたり）と値段（億円＋GDPの割合）
+const CITY=[24730, 44878, 54966, 67560, 54585, 67910, 72233, 84832, 82661, 84445, 89137, 91306, 90577, 92736, 71124, 81529, 82598, 86910, 90915, 81908, 93039, 97032, 95203, 99155, 96623, 96621, 99496, 99489, 99502, 103449, 92271, 92248, 99465, 101956, 103737, 104877, 102707, 107002, 109537, 108757, 111994, 116666, 116323, 112380, 123896, 127119, 28130]; // 県庁所在地のマス
+const CITYN="札幌,青森,盛岡,仙台,秋田,山形,福島,水戸,宇都宮,前橋,さいたま,千葉,新宿,横浜,新潟,富山,金沢,福井,甲府,長野,岐阜,静岡,名古屋,津,大津,京都,大阪,神戸,奈良,和歌山,鳥取,松江,岡山,広島,山口,徳島,高松,松山,高知,福岡,佐賀,長崎,熊本,大分,宮崎,鹿児島,那覇".split(",");
+// ===== 地形：実際の山脈に沿って山地にする（横, 縦 の点を線でつなぐ） =====
+const RANGES=[[241,130,241,147,239,172,234,192,226,207,216,222],[255,147,253,165],[210,204,202,223,195,231],[179,224,177,241],[181,248,188,259,187,264],[199,260,199,259],[200,245,203,249],[162,240,156,251],[145,286,140,296],[115,260,99,266,80,273,68,281],[109,296,93,299,85,306],[52,315,52,328,47,338,46,344],[277,73,285,88],[280,55,277,65],[273,33,283,48],[306,58,323,44],[240,75,242,80]];
+const MOUNT=1.3; // 山地を攻め取るのに必要な兵の倍率
+const ARMS={ // civ:必要な文明 rate:値段(GDPの割合) range:届くマス数 kill:相手の兵を減らす割合
+  gun:{name:"大砲",civ:2,rate:.015,range:45,speed:2.2,kill:.07,text:"近くの敵兵−7%"},
+  tank:{name:"戦車",civ:3,rate:.035,range:4,speed:.55,cells:90,text:"となりの土地を奪う"},
+  jet:{name:"戦闘機",civ:4,rate:.04,range:170,speed:1.9,kill:.13,text:"遠くの敵兵−13%"},
+  msl:{name:"ミサイル",civ:5,rate:.07,range:999,speed:3,kill:.22,text:"全国の敵−22%・城壁−1"}};
+const ARM_BASE=300; // 兵器の値段に足す基本料（億円）
+const HOME=new Int8Array(W*H);{let p=0;for(const r of RLE.split(" ")){const[a,b]=r.split("."),v=parseInt(a,16),n=parseInt(b,36);HOME.fill(v,p,p+n);p+=n}}
+const LAND=[];for(let i=0;i<W*H;i++)if(HOME[i]>0)LAND.push(i);
+const SIZE=Array(N+1).fill(0);for(const i of LAND)SIZE[HOME[i]]++;
+const RICH=SIZE.map(n=>n?Math.pow(LAND.length/N/n,RULE.smallBonus):0);RICH[1]*=RULE.hokkaido;
+const POP=SIZE.map((n,i)=>n?DATA.pop[i-1]/n:0),GDPC=SIZE.map((n,i)=>n?DATA.gdp[i-1]/n:0),POPSUM=DATA.pop.reduce((a,b)=>a+b); // 1マスに住む人（万人）
+const NB=[1,-1,W,-W],NB8=[1,-1,W,-W,W+1,W-1,-W+1,-W-1];
+// ===== 六角形のマス =====
+const HR=3.6,HEXN=90*64;
+const hexAt=(x,y)=>{let r=y*2/3/HR,q=x/(Math.sqrt(3)*HR)-r/2,z=-q-r,a=Math.round(q),b=Math.round(r),c=Math.round(z);const u=Math.abs(a-q),v=Math.abs(b-r),w=Math.abs(c-z);if(u>v&&u>w)a=-b-c;else if(v>w)b=-a-c;return (b+2)*64+a+(b>>1)+2};
+const hexXY=h=>{const r=(h>>6)-2,q=(h&63)-2-(r>>1);return[Math.sqrt(3)*HR*(q+r/2),1.5*HR*r]};
+const CHEX=new Int16Array(W*H).fill(-1),HEXC=Array.from({length:HEXN},()=>[]);
+for(const i of LAND){const h=hexAt(i%W+.5,(i/W|0)+.5);CHEX[i]=h;HEXC[h].push(i)}
+const HEXES=HEXC.map((l,h)=>l.length?h:-1).filter(h=>h>=0);
+const TER=new Uint8Array(HEXN); // 0:平地 1:山地 2:森
+for(const h of HEXES){const[x,y]=hexXY(h);let d=99;for(const l of RANGES)for(let i=0;i+3<l.length;i+=2){const[a,b,c,e]=l.slice(i,i+4),u=c-a,v=e-b,k=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));d=Math.min(d,Math.hypot(x-a-u*k,y-b-v*k))}
+  const z=Math.sin(h*78.233)*43758.5,q=z-Math.floor(z);if(d<4.2&&HEXC[h].length>12)TER[h]=1;else if(d<15?q<.55:q<.16)TER[h]=2}
+const GDPSUM=DATA.gdp.reduce((a,b)=>a+b);
+const COAST=LAND.filter(i=>NB.some(d=>!HOME[i+d]));
+const isSea=i=>i>=0&&i<W*H&&!HOME[i];
+// 同じ値が続く範囲の「いちばん内側」の点をさがす（名前の表示位置とスタート地点に使う）
+const DT=new Float32Array(W*H);
+function poles(g){
+  const best=Array.from({length:N+1},()=>({d:0,i:-1}));
+  for(const i of LAND)DT[i]=Math.min(g[i-1]===g[i]?DT[i-1]:0,g[i-W]===g[i]?DT[i-W]:0,g[i-W-1]===g[i]?DT[i-W-1]+.4:0,g[i-W+1]===g[i]?DT[i-W+1]+.4:0)+1;
+  for(let k=LAND.length-1;k>=0;k--){const i=LAND[k];
+    DT[i]=Math.min(DT[i],(g[i+1]===g[i]?DT[i+1]:0)+1,(g[i+W]===g[i]?DT[i+W]:0)+1,(g[i+W+1]===g[i]?DT[i+W+1]:0)+1.4,(g[i+W-1]===g[i]?DT[i+W-1]:0)+1.4);
+    const o=g[i];if(o>0&&DT[i]>best[o].d)best[o]={d:DT[i],i}}
+  return best;
+}
+const k0=c=>c.id;
+class Sim{
+  constructor(vals,me=0,abil=true,real=false,lvl=1,ways=["land","science","culture"]){this.ways=ways; // ways：使う勝ち方
+   
+    this.lvl=lvl;this.won={};this.hist=[];this.log=[];this.step=1;
+    this.abil=abil;this.real=real; // real：人口モード。兵力＝その県の人口、上限＝持っている土地の人口
+    this.me=me;this.t=0;this.over=0;this.how="";this.ev=[];this.boats=[];this.units=[];this.first=1;this.own=new Int8Array(W*H).fill(-1);for(const i of LAND)this.own[i]=HOME[i]; // 最初から県の形
+    this.A=new Float64Array(48*48);this.adj=new Int32Array(48*48);this.over=0;this.offer=null;this.offerCd=12;
+    const mx=Math.max(...vals,1e-9);
+    this.nat=[null];
+    for(let k=1;k<=N;k++){
+      const v=vals[k-1],q=Math.pow(Math.max(0,v)/mx,.7),r=(q+vals.filter(x=>x<=v).length/N)/2,m=this.mods({id:k,tech:{},gov:null}),T=real?v*RULE.perMan:(RULE.startMin+RULE.startAdd*r)*m.start;
+      this.nat.push({m,r,inc:0,guard:false,guardT:0,id:k,name:NAMES[k-1],T,base:T,g:1.05+(real?RULE.strGrowReal:RULE.strGrow)*(r-.5),n:0,alive:true,ally:{},weak:0,top:0,lv:{gdp:0,wpn:0,wall:0},civ:1,money:0,tech:{},res:null,sp:0,cul:0,gov:null,govT:-99,think:Math.random()*1.5,cd:{},peak:0});
+    }
+    this.site=SITES.map(z=>this.own[z.cell]);for(const c of this.nat)if(c&&k0(c)!==me)c.gov=Object.keys(GOV)[Math.random()*4|0];this.remod();
+    this.count();this.scan();for(const c of this.nat)if(c){c.top=this.rank(c);c.money=this.income(c)*ECO.startSec}this.note();
+  }
+  mods(c){ // 能力・技術・方針・名所の効果をまとめて掛ける
+    const m={...BASE,...(this.abil?ABIL[c.id-1][1]:{})},add=o=>{for(const k in o)if(k==="fleet")m.fleet+=o[k];else m[k]*=o[k]};
+    for(const k in c.tech)add(TECH[k].fx);if(c.gov)add(GOV[c.gov].fx);if(this.site)SITES.forEach((z,i)=>this.site[i]===c.id&&add(z.fx));for(const k in this.won)if(this.won[k]===c.id)add(WONDER[k].fx);
+    if(c.id===this.me&&c.r!=null){const h=1+LEVEL[this.lvl].help*(1-c.r);m.atk*=h;m.def*=h}return m;
+  }
+  remod(){for(const c of this.nat)if(c)c.m=this.mods(c)}
+  // 終わったあとのグラフ用の記録。hist=土地、log=[兵力,お金,生産力]。長くなったら1つおきに間引く
+  snap(){const f=g=>this.nat.map(c=>c&&c.alive?Math.round(g(c)):0);return[f(c=>c.T),f(c=>c.money),f(c=>this.gdp(c))]}
+  note(){this.hist.push(this.nat.map(c=>c&&c.alive?c.n:0));this.log.push(this.snap());if(this.hist.length>240){const h=(_,i)=>i%2===0;this.hist=this.hist.filter(h);this.log=this.log.filter(h);this.step*=2}}
+  shield(p){return !!this.me&&this.t<LEVEL[this.lvl].safe*TURN&&!this.nat[p].mad} // はじめのうちは、攻めていない県からは攻められない
+  works(c){return Object.keys(WONDER).filter(k=>!this.won[k]&&c.tech[WONDER[k].req])}
+  build(c,k){const p=this.price(c,k);if(!c.alive||!this.works(c).includes(k)||c.money<p)return false;c.money-=p;this.won[k]=c.id;c.m=this.mods(c);this.ev.push({k:"won",a:c.id,id:k});return true}
+  sites(c){return SITES.filter((z,i)=>this.site[i]===c.id)}
+  science(c){return (20+70*Math.sqrt((c.pop/POPSUM+c.land/GDPSUM)/2))*c.m.sci} // 1ターンあたり
+  culture(c){return (4+7*this.site.filter(o=>o===c.id).length+WCUL*Object.values(this.won).filter(o=>o===c.id).length)*c.m.cul}       // 1ターンあたり
+  avail(c){return Object.keys(TECH).filter(k=>!c.tech[k]&&(!TECH[k].win||this.ways.includes("science"))&&TECH[k].req.every(r=>c.tech[r]))}
+  turns(c,k){return Math.max(1,Math.ceil((TCOST[TECH[k].col]-c.sp)/this.science(c)))}
+  research(c,k){if(!this.avail(c).includes(k))return false;c.res=k;if(TECH[k].win)this.ev.push({k:"ship",a:c.id});return true}
+  setGov(c,k){if(c.gov===k||this.t<c.govT+GOVCD)return false;c.gov=k;c.govT=this.t;c.m=this.mods(c);return true}
+  learn(c){const k=c.res,q=TECH[k];c.sp-=TCOST[q.col];c.tech[k]=1;c.res=null;c.m=this.mods(c);this.ev.push({k:"tech",a:c.id,id:k});
+    if(q.civ){c.civ=q.civ;if(c.civ>this.first||c.id===this.me){this.first=Math.max(this.first,c.civ);this.ev.push({k:"civ",a:c.id,r:c.civ})}}
+    if(q.win)this.win(c.id,"science")}
+  win(o,how){if(this.over)return;this.over=o;this.how=how;this.ev.push({k:"win",a:o,how})}
+  grow(){ // 研究・文化・名所
+    let ch=false;SITES.forEach((z,i)=>{const o=this.own[z.cell];if(o!==this.site[i]){this.ev.push({k:"site",a:o,b:this.site[i],id:i});this.site[i]=o;ch=true}});if(ch)this.remod();
+    for(const c of this.nat)if(c&&c.alive){
+      if(!c.res&&c.id!==this.me){const l=this.avail(c);if(l.length)this.research(c,l.includes("ship")?"ship":l[Math.random()*l.length|0])}
+      c.sp+=this.science(c)*.1/TURN;if(c.res&&c.sp>=TCOST[TECH[c.res].col])this.learn(c);
+      c.cul+=this.culture(c)*.1/TURN;if(!this.ways.includes("culture"))continue;if(!c.warn&&c.cul>WIN.culture*.7){c.warn=1;this.ev.push({k:"nearCul",a:c.id})}if(c.cul>=WIN.culture)this.win(c.id,"culture");
+    }
+  }
+  save(){ // ページが更新されても続きから遊べるように、状態をただのデータにする
+    let own="",p=null,n=0;for(const v of this.own){if(v===p)n++;else{if(n)own+=p+"."+n.toString(36)+" ";p=v;n=1}}own+=p+"."+n.toString(36);
+    const A=[];this.A.forEach((v,i)=>v&&A.push([i,v]));
+    return{own,A,nat:this.nat.map(c=>c&&{...c,m:0}),boats:this.boats,units:this.units,t:this.t,offer:this.offer,offerCd:this.offerCd,first:this.first,bet:this.bet,site:this.site,won:this.won,hist:this.hist,log:this.log,step:this.step}
+  }
+  load(d){
+    let i=0;for(const r of d.own.split(" ")){const[v,n]=r.split("."),k=parseInt(n,36);this.own.fill(+v,i,i+k);i+=k}
+    for(const[k,v]of d.A)this.A[k]=v;d.nat.forEach((c,j)=>{if(c){const m=this.nat[j].m;Object.assign(this.nat[j],c,{m})}});this.site=d.site;this.won=d.won||{};if(d.hist){this.hist=d.hist;this.log=d.log||d.hist.map(()=>null);this.step=d.step||1}this.remod();
+    for(const k of["boats","units","t","offer","offerCd","first","bet"])this[k]=d[k];this.ev=[];this.count();this.scan();return this
+  }
+  count(){for(const c of this.nat)if(c)c.n=c.v=c.pop=c.land=c.own=0;for(const i of LAND)if(this.own[i]){const c=this.nat[this.own[i]];c.n++;c.v+=RICH[HOME[i]];c.pop+=POP[HOME[i]];if(HOME[i]===c.id)c.own+=POP[HOME[i]];c.land+=GDPC[HOME[i]]}}
+  cap(c){return (this.real?(c.own+(c.pop-c.own)*RULE.occupy)*RULE.perMan:c.base+c.v*RULE.perCell)*c.m.cap}
+  gdp(c){return c.land*(1+c.lv.gdp*ECO.gdp)}
+  income(c){return this.gdp(c)*ECO.tax/ECO.year*c.m.tax*(Object.keys(c.ally).length?1+ECO.trade:1)} // 実時間1秒あたり
+  hireN(c){return Math.min(this.cap(c)*ECO.hire,Math.max(0,this.cap(c)-c.T))}
+  price(c,k){
+    if(WONDER[k])return WBASE+this.gdp(c)*WRATE;
+    if(ARMS[k])return ARM_BASE+this.gdp(c)*ARMS[k].rate;
+    return k==="hire"?this.hireN(c)/RULE.perMan*ECO.hirePrice*Math.pow(Math.max(.3,this.cap(c)/RULE.perMan/270),ECO.hireBig):c.lv[k]>=ECO.max?Infinity:(ECO.base+this.gdp(c)*ECO.rate)*Math.pow(ECO.up,c.lv[k])}
+  buy(c,k){const p=this.price(c,k);if(!c.alive||c.money<p||p<=0)return false;if(k==="hire")c.T+=this.hireN(c);else c.lv[k]++;c.money-=p;return true}
+  near(p,cell){let b=-1,bd=1e9;const X=cell%W,Y=cell/W|0;for(const i of LAND)if(this.own[i]===p){const dx=i%W-X,dy=(i/W|0)-Y,d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}return[b,Math.sqrt(bd)]}
+  why(p,cell,k){ // 使えない理由。使えるときは空文字
+    const c=this.nat[p],a=ARMS[k],o=this.own[cell];
+    if(c.civ<a.civ)return `「${Object.values(TECH).find(q=>q.arm===k).name}」の研究が必要です`;if(o===p||o<=0)return "相手を選んでください";if(this.allied(p,o))return "同盟中です";
+    if(c.money<this.price(c,k))return "お金が足りません";if(this.units.filter(u=>u.p===p).length>=4)return "同時に4つまでです";
+    if(k==="tank"?!this.adj[p*48+o]:this.near(p,cell)[1]>a.range)return k==="tank"?"国境が接していません":"遠すぎて届きません";return "";
+  }
+  fire(p,cell,k){
+    if(this.why(p,cell,k))return false;const c=this.nat[p],o=this.own[cell];let s=this.near(p,cell)[0];
+    c.money-=this.price(c,k);c.guard=false;if(p===this.me)this.nat[o].mad=1;
+    if(k==="tank"){let bd=1e9;for(const i of LAND)if(this.own[i]===p&&NB.some(d=>this.own[i+d]===o)){const d=Math.hypot(i%W-cell%W,(i/W|0)-(cell/W|0));if(d<bd){bd=d;s=i}}}
+    this.units.push({p,o,k,x:s%W+.5,y:(s/W|0)+.5,sx:s%W+.5,sy:(s/W|0)+.5,tx:cell%W+.5,ty:(cell/W|0)+.5,hp:ARMS[k].cells||0,a:0});
+    if(o===this.me)this.ev.push({k:"raid",a:p,b:o,u:k});return true;
+  }
+  moveUnits(){
+    for(const u of this.units){
+      const a=ARMS[u.k],c=this.nat[u.p];let d=this.nat[u.o];
+      if(!c.alive){u.done=1;continue}
+      if(u.k==="tank"){
+        if(!d.alive||this.allied(u.p,u.o)){u.done=1;continue}
+        if(u.next==null||this.own[u.next]!==u.o){let b=-1,bd=1e9;for(const i of LAND)if(this.own[i]===u.o){const x=i%W+.5,y=(i/W|0)+.5,q=Math.hypot(x-u.x,y-u.y),v=q+.5*Math.hypot(x-u.tx,y-u.ty);if(q<7&&v<bd){bd=v;b=i}}if(b<0){u.done=1;continue}u.next=b}
+        const dx=u.next%W+.5-u.x,dy=(u.next/W|0)+.5-u.y,l=Math.hypot(dx,dy)||1,m=Math.min(l,a.speed);u.x+=dx/l*m;u.y+=dy/l*m;if(Math.abs(dx)>.3)u.a=dx<0?1:0;
+        const cx=u.x|0,cy=u.y|0,dens=d.T/Math.max(d.n,1);
+        for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const i=cx+x+(cy+y)*W;if(x*x+y*y<6&&this.own[i]===u.o&&u.hp>0){this.own[i]=u.p;c.n++;d.n--;d.T=Math.max(0,d.T-dens*.8);u.hp-=d.civ>=3?1.6:1}}
+        if(d.n<5)this.fall(u.o,u.p);if(u.hp<=0){u.done=1;this.ev.push({k:"boom",x:u.x,y:u.y,r:3})}
+        continue;
+      }
+      const dx=u.tx-u.x,dy=u.ty-u.y,l=Math.hypot(dx,dy);u.a=Math.atan2(dy,dx);
+      if(l>a.speed){u.x+=dx/l*a.speed;u.y+=dy/l*a.speed;continue}
+      u.done=1;const o=this.own[(u.tx|0)+(u.ty|0)*W];d=this.nat[o];
+      if(!d||o===u.p||this.allied(u.p,o))continue;
+      if((u.k==="jet"&&d.civ>=4||u.k==="msl"&&d.civ>=5)&&Math.random()<.45){this.ev.push({k:"boom",x:u.x,y:u.y,r:4},{k:"stop",a:o,b:u.p,u:u.k});continue}
+      d.T*=1-a.kill;if(u.k==="msl"&&d.lv.wall)d.lv.wall--;this.ev.push({k:"boom",x:u.tx,y:u.ty,r:u.k==="gun"?6:u.k==="jet"?9:15});
+    }
+    this.units=this.units.filter(u=>!u.done);
+  }
+  arm(c){ // CPUが兵器を使う
+    const ks=Object.keys(ARMS).filter(k=>ARMS[k].civ<=c.civ);if(!ks.length)return true;
+    const k=c.armK&&ks.includes(c.armK)?c.armK:(c.armK=ks[Math.max(0,ks.length-1-(Math.random()*2|0))]);if(c.money<this.price(c,k))return false;
+    const es=this.alive().filter(d=>d.id!==c.id&&!this.allied(c.id,d.id)&&!(d.id===this.me&&this.shield(c.id))),bo=es.filter(d=>this.adj[c.id*48+d.id]).sort((a,b)=>b.T-a.T);
+    const d=k==="msl"||(k==="jet"&&!bo.length)?es.sort((a,b)=>b.n-a.n)[0]:bo[Math.random()*Math.min(2,bo.length)|0];c.armK=null;if(!d)return true;
+    let cell=-1;const cs=LAND.filter(i=>this.own[i]===d.id);if(!cs.length)return true;
+    if(k==="msl"||k==="tank")cell=cs[Math.random()*cs.length|0];else{let bd=1e9;for(let t=0;t<6;t++){const i=cs[Math.random()*cs.length|0],q=this.near(c.id,i)[1];if(q<bd){bd=q;cell=i}}}
+    this.fire(c.id,cell,k);return true;
+  }
+  score(c){return (c.n/LAND.length+c.pop/POPSUM)/2}
+  rank(c){const p=this.score(c);let k=0;while(k<RANKS.length-1&&p>=RANKS[k+1].min)k++;return k} // 0〜5
+  wide(c){return 1+Math.min(RULE.wideMax,c.n/LAND.length*RULE.wideAtk)} // 土地が広いほど攻撃力アップ
+  growth(c){const m=c.m;return m.grow*(this.t<60?m.early:1)*(this.t>105?m.late:1)*(c.n<LAND.length*.04?m.small:1)*(c.inc>0?m.hurt:1)*(m.pact>1&&Object.keys(c.ally).length?m.pact:1)*(c.guard?RULE.guardGrow:1)*(c.id===this.me?LEVEL[this.lvl].grow:1)}
+  allied(a,b){return !!(a&&b&&this.nat[a].ally[b])}
+  alive(){return this.nat.filter(c=>c&&c.alive)}
+  scan(){ // 国境の長さと、攻撃で取れるマスの候補
+    const{own,adj,A}=this;adj.fill(0);const cand=this.cand=new Map();
+    for(const i of LAND){const o=own[i];
+      const a=own[i+1],b=own[i-1],c=own[i+W],d=own[i-W];
+      if((a===o||a<0)&&(b===o||b<0)&&(c===o||c<0)&&(d===o||d<0))continue;
+      for(let q=0;q<4;q++){const p=q===0?a:q===1?b:q===2?c:d;if(p<=0||p===o)continue;const k=p*48+o;adj[k]++;if(A[k]>0){let l=cand.get(k);if(!l)cand.set(k,l=[]);l.push(i)}}
+    }
+  }
+  cellCost(c,d){ // cがdの土地を1マス取るのに必要な兵（dがなければ空き地）
+    if(!d)return RULE.neutralCost;
+    const tire=Math.max(.35,1-Math.max(0,this.t-RULE.tireFrom)/240),dens=d.T/Math.max(d.n,1);
+    const def=(d.weak>this.t?.55:1)*(d.guard?RULE.guardDef*d.m.guard:1)*d.m.def*tire*(1+d.lv.wall*ECO.wall)*(1+(d.civ-1)*CIV.power)/((1+(c.civ-1)*CIV.power)*(1+c.lv.wpn*ECO.wpn)*c.m.atk*this.wide(c)*(d.T>c.T?c.m.giant:1));
+    return 7+(this.real?RULE.densMid*Math.pow(dens/RULE.densMid,RULE.densPow):dens)*def;
+  }
+  odds(p,o,frac){ // 画面の見込み表示用：送る兵で相手の土地の何割を取れそうか（0〜1）。相手の回復と、地続きの範囲も数える
+    const c=this.nat[p],d=this.nat[o],own=this.own,sea=!this.adj[p*48+o],edge=this.adj[p*48+o]||20;let s=c.T*frac*(sea?.92*c.m.land:1)+this.A[p*48+o]-this.A[o*48+p];if(s<=0||!d.n)return 0; // sea：船で上陸する場合
+    const seen=new Uint8Array(W*H),q=[];let mul=0;for(const i of sea?COAST:LAND)if(own[i]===o&&(sea||NB.some(v=>own[i+v]===p))){seen[i]=1;q.push(i)}
+    for(let h=0;h<q.length;h++){const i=q[h];mul+=(HOME[i]===o?d.m.home:1)*(TER[CHEX[i]]===1?MOUNT:1);for(const v of NB)if(own[i+v]===o&&!seen[i+v]){seen[i+v]=1;q.push(i+v)}}
+    if(!q.length)return 0;mul/=q.length;const z=Object.create(d),n0=d.n,cap=this.cap(d),gr=this.growth(d)*d.g*.1;z.T=d.T;z.n=n0;let left=q.length,got=0;
+    for(let k=0;k<150&&left>0;k++){const m=cap*z.n/n0;z.T+=z.T<m?(RULE.grow*z.T*(1-z.T/m)+m*.002)*gr:0;const cost=this.cellCost(c,z)*mul,fr=Math.min(.32,Math.max(.07,.09+.09*s/(z.T+1)))*c.m.speed,x=Math.min(edge*fr,s/cost,left);if(s<cost)break;
+      const dens=z.T/z.n;s-=x*cost;left-=x;got+=x;z.n-=x;z.T=Math.max(0,z.T-x*dens*.85*(d.guard?RULE.guardLoss:1)*d.m.loss);if(z.n<5){got=n0;break}}
+    return Math.min(1,got/n0);
+  }
+  attack(p,o,frac){
+    const c=this.nat[p];if(p===o||!c.alive||this.allied(p,o)||!this.adj[p*48+o])return false;
+    if(o)c.guard=false;if(o&&p===this.me)this.nat[o].mad=1;const s=c.T*frac;c.T-=s;this.A[p*48+o]+=s;return true;
+  }
+  guard(p,on){ // 守る：ほかの県への攻撃をやめて兵を戻し、守りを固める
+    const c=this.nat[p];c.guard=on;if(on)for(let o=1;o<48;o++){const k=p*48+o;c.T+=this.A[k];this.A[k]=0}
+  }
+  path(p,cell){ // 上陸先から自分の海岸まで、海の上の最短ルート
+    const o=this.own[cell];let best=-1,bd=1e9;
+    for(const i of COAST)if(this.own[i]===o){const dx=i%W-cell%W,dy=(i/W|0)-(cell/W|0),d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}
+    if(best<0)return null;
+    const prev=new Int32Array(W*H).fill(-2),q=new Int32Array(W*H);let h=0,t=0;
+    for(const d of NB)if(isSea(best+d)){prev[best+d]=-1;q[t++]=best+d}
+    while(h<t){const i=q[h++];
+      for(const d of NB)if(this.own[i+d]===p){const r=[i+d];let j=i;while(j>=0){r.push(j);j=prev[j]}r.push(best);return r}
+      const x=i%W;for(const d of NB8){const j=i+d;if(isSea(j)&&prev[j]===-2&&Math.abs(j%W-x)<2){prev[j]=i;q[t++]=j}}}
+    return null;
+  }
+  sail(p,cell,frac){
+    const c=this.nat[p];if(this.own[cell]===p||this.allied(p,this.own[cell])||this.boats.filter(b=>b.p===p).length>=c.m.fleet)return false;
+    const path=this.path(p,cell);if(!path)return false;
+    c.guard=false;if(p===this.me&&this.own[cell]>0)this.nat[this.own[cell]].mad=1;const s=c.T*frac;c.T-=s;this.boats.push({p,path,i:0,s});return true;
+  }
+  makeAlly(a,b){const u=this.t+RULE.allyTime*Math.max(this.nat[a].m.ally,this.nat[b].m.ally);this.nat[a].ally[b]=u;this.nat[b].ally[a]=u;
+    for(const[x,y]of[[a,b],[b,a]]){this.nat[x].T+=this.A[x*48+y];this.A[x*48+y]=0}
+    if(a===this.me||b===this.me||this.alive().length<=14)this.ev.push({k:"ally",a,b})}
+  endAlly(a,b,traitor){delete this.nat[a].ally[b];delete this.nat[b].ally[a];
+    if(traitor){this.nat[traitor].weak=this.t+12;this.ev.push({k:"betray",a:traitor,b:traitor===a?b:a})}
+    else if(this.nat[a].alive&&this.nat[b].alive&&(a===this.me||b===this.me||this.alive().length<=14))this.ev.push({k:"unally",a,b})}
+  propose(a,b){ // プレイヤーaからCPUのbへ
+    const c=this.nat[a],d=this.nat[b];if(this.allied(a,b)||(d.cd[a]||0)>this.t)return null;d.cd[a]=this.t+12;
+    if(this.alive().length<=2)return false;
+    const lead=this.alive().sort((x,y)=>y.n-x.n)[0].id;let pr=.35+c.m.charm+.3*Math.min(1,c.T/d.T);if(lead!==a&&lead!==b)pr+=.25;if(lead===a)pr-=.25;if(c.weak>this.t-40&&c.weak)pr-=.3;
+    const ok=Math.random()<pr;if(ok)this.makeAlly(a,b);return ok;
+  }
+  fall(o,by){
+    const c=this.nat[o],w=this.nat[by];c.alive=false;c.rank=this.alive().length+1;c.at=this.t;w.T+=c.T*w.m.loot;w.money+=c.money*ECO.loot;c.money=0;
+    for(const i of LAND)if(this.own[i]===o)this.own[i]=by;
+    let got=0;for(const k in this.won)if(this.won[k]===o){this.won[k]=by;got=1}if(got)this.remod();
+    for(let x=0;x<48;x++){const k=x*48+o;if(this.A[k]&&x){this.nat[x].T+=this.A[k]}this.A[k]=0;this.A[o*48+x]=0}
+    for(const b in c.ally)this.endAlly(o,+b);
+    this.boats=this.boats.filter(b=>b.p!==o);this.ev.push({k:"fall",a:o,b:by});
+  }
+  tick(){
+    if(this.over)return;
+    this.t+=.1;const{own,A,nat}=this;
+    for(const c of nat)if(c&&c.alive){
+      const m=this.cap(c);c.money+=this.income(c)*.1/TEMPO;c.T+=c.T<m?(RULE.grow*c.T*(1-c.T/m)+m*.002)*c.g*.1*this.growth(c):(m-c.T)*.01;
+      for(const b in c.ally)if(c.ally[b]<=this.t&&c.id<+b)this.endAlly(c.id,+b);
+    }
+    // にらみ合う攻撃どうしは打ち消し合う
+    for(let a=1;a<=N;a++)for(let b=a+1;b<=N;b++){const x=a*48+b,y=b*48+a;if(A[x]&&A[y]){const m=Math.min(A[x],A[y]);A[x]-=m;A[y]-=m}}
+    this.scan();this.count();
+    for(const c of nat)if(c){c.inc=0;for(let a=1;a<=N;a++)c.inc+=A[a*48+c.id]}
+    for(let p=1;p<=N;p++)for(let o=0;o<=N;o++){
+      const k=p*48+o;let s=A[k];if(!s)continue;
+      const c=nat[p],d=o?nat[o]:null,l=this.cand.get(k);
+      if(!l||s<20){c.T+=s;A[k]=0;continue}
+      const dens=d?d.T/Math.max(d.n,1):0,cost=this.cellCost(c,d),fr=(d?Math.min(.32,Math.max(.07,.09+.09*s/(d.T+1))):.3)*c.m.speed*Math.min(1,(this.real?RULE.slowReal:RULE.slowStart)+this.t/(this.real?40:25)),hm=d?d.m.home:1;
+      for(const i of l){
+        if(s<cost)break;if(own[i]!==o||Math.random()>fr)continue;
+        own[i]=p;c.n++;s-=Math.min(s,cost*(HOME[i]===o?hm:1)*(TER[CHEX[i]]===1?MOUNT:1));if(d){d.n--;d.T=Math.max(0,d.T-dens*.85*(d.guard?RULE.guardLoss:1)*d.m.loss)}
+      }
+      if(s<cost){c.T+=s;s=0}A[k]=s;
+      if(d&&d.alive&&d.n<5)this.fall(o,p);
+    }
+    for(const b of this.boats){b.i+=RULE.boatSpeed*nat[b.p].m.boat;if(b.i>=b.path.length-1){
+      b.done=1;const cell=b.path[b.path.length-1],o=own[cell],c=nat[b.p];
+      if(o===b.p||this.allied(b.p,o)){c.T+=b.s;continue}
+      for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const i=cell+x+y*W;if(own[i]===o){own[i]=b.p;c.n++;if(o)nat[o].n--}}
+      A[b.p*48+o]+=b.s*.92*c.m.land;if(o){this.ev.push({k:"land",a:b.p,b:o});if(nat[o].n<5&&nat[o].alive)this.fall(o,b.p)}
+    }}
+    this.boats=this.boats.filter(b=>!b.done);this.moveUnits();
+    for(const c of nat)if(c&&c.alive&&c.id!==this.me&&(c.think-=.1)<=0){c.think=.8+Math.random()*1.4;this.ai(c)}
+    this.diplomacy();this.grow();if(this.over)return;
+    for(const c of nat)if(c&&c.alive){const k=this.rank(c);if(k>c.top){c.top=k;this.ev.push({k:"rank",a:c.id,r:k})}}
+    const tk=Math.round(this.t*10);if(tk%(TURN*10)===0){if(tk/(TURN*10)%this.step===0)this.note();if(this.me&&tk===LEVEL[this.lvl].safe*TURN*10&&this.nat[this.me].alive)this.ev.push({k:"peace",a:this.me})}
+    const al=this.alive(),top=al.reduce((a,b)=>a.n>b.n?a:b);
+    if(top.n>c0(top))top.peak=top.n;
+    if(al.length===1||(this.ways.includes("land")&&top.n>LAND.length*WIN.land))this.win(top.id,"land");
+  }
+  ai(c){
+    const p=c.id,m=this.cap(c),r=c.T/m;let best=0,bs=0,any=false;
+    // お金の使い道：攻められて兵が減ったら徴兵、そうでなければ目標を決めて強化
+    if(c.inc>c.T*.25&&r<.6)this.buy(c,"hire");
+    c.want??=["gdp","gdp","wpn","wall","hire","arm","arm","work"][Math.random()*8|0];
+    if(c.want==="work"){const l=this.works(c);if(!l.length||this.build(c,l[Math.random()*l.length|0]))c.want=null}else
+    if(c.want==="arm"){if(this.arm(c))c.want=null}else
+    if(c.lv[c.want]>=ECO.max||(c.want==="hire"&&r>.8))c.want=null;else if(this.buy(c,c.want))c.want=null;
+    // 大きく攻め込まれたら守る。攻撃がおさまるか10秒たったら解く
+    if(c.guard){if(c.inc<c.T*.08||this.t>c.guardT+10){c.guard=false;c.guardT=this.t}else return}
+    else if(c.inc>c.T*.4&&this.t>c.guardT+8){this.guard(p,true);c.guardT=this.t;return}
+    if(this.adj[p*48]&&!this.A[p*48]){this.attack(p,0,.3);return}
+    for(let o=1;o<=N;o++){const e=this.adj[p*48+o];if(!e||this.allied(p,o))continue;any=true;if(o===this.me&&this.shield(p))continue;
+      const d=this.nat[o];let v=c.T/(d.T+500)*(.6+Math.random()*.8);if(o===this.me)v=Math.min(v,LEVEL[this.lvl].weak);if(this.A[o*48+p])v*=1.3;if(d.weak>this.t)v*=1.4;if(d.warn||d.res==="ship")v*=1.7;if(d.guard)v*=.6;if(o===this.me)v*=LEVEL[this.lvl].aim;if(v>bs){bs=v;best=o}}
+    if(best&&!this.A[p*48+best]&&(r>.45||bs>2.5)&&(bs>.95||r>.85)){this.attack(p,best,.3+Math.random()*.3);return}
+    if((!any&&r>.3)||(r>.5&&Math.random()<.1)){
+      const me=LAND.find(i=>this.own[i]===p),tries=[];
+      const mine=COAST.filter(i=>this.own[i]===p);if(!mine.length)return;const h=mine[Math.random()*mine.length|0];
+      for(let k=0;k<24;k++){const i=COAST[Math.random()*COAST.length|0],o=this.own[i];if(o===p||this.allied(p,o)||(o===this.me&&this.shield(p))||(o&&this.nat[o].T>c.T*1.6))continue;tries.push([Math.hypot(i%W-h%W,(i/W|0)-(h/W|0)),i])}
+      if(tries.length)this.sail(p,tries.sort((a,b)=>a[0]-b[0])[0][1],.3);
+    }
+  }
+  diplomacy(){
+    const al=this.alive();
+    if(al.length===2&&this.allied(al[0].id,al[1].id))this.endAlly(al[0].id,al[1].id);
+    if(this.me&&this.nat[this.me].alive&&al.length>2&&al.every(c=>c.id===this.me||this.allied(c.id,this.me)))for(const b in this.nat[this.me].ally)this.endAlly(this.me,+b);
+    if(al.length<3||al.length>24||Math.random()>.014)return;
+    const s=al.slice().sort((a,b)=>b.n-a.n),pool=s.slice(1).filter(c=>c.T>s[0].T*.12&&!Object.keys(c.ally).length);if(pool.length<2)return;
+    const a=pool[0],b=pool[1+(Math.random()*(pool.length-1)|0)];
+    if(a.id===this.me||b.id===this.me){if(!this.offer&&this.t>this.offerCd)this.offer={from:a.id===this.me?b.id:a.id,until:this.t+10}}
+    else this.makeAlly(a.id,b.id);
+  }
+}
+const c0=c=>c.peak;
+</script><script>
+{
+const $=i=>document.getElementById(i),cv=$("cv"),g=cv.getContext("2d");
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const short=i=>NAMES[i-1].replace(/[都府県]$/,"");
+const FONT='"M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif';
+
+// ===== 県の色：赤は「自分」専用。残りは、近い県どうしほど違う色になるように配る =====
+const MINE=[222,52,40];
+const oklch=(L,C,h)=>{const a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180),l=(L+.3963*a+.2158*b)**3,m=(L-.1056*a-.0639*b)**3,s=(L-.0895*a-1.2915*b)**3;
+  return[4.0767*l-3.3077*m+.2310*s,-1.2685*l+2.6098*m-.3413*s,-.0042*l-.7034*m+1.7076*s].map(v=>255*Math.max(0,Math.min(1,v<=.0031?12.92*v:1.055*v**(1/2.4)-.055)))};
+const COL=[[196,205,140]],LAB=[[.8,0,0]];
+{ const cand=[];for(let k=0;k<16;k++)for(const[L,C]of[[.87,.105],[.74,.125],[.62,.115]]){const h=55+k*18.4;cand.push({L,C,h,lab:[L*1.3,C*Math.cos(h*Math.PI/180)*2,C*Math.sin(h*Math.PI/180)*2]})}
+  const pos=poles(HOME).map(p=>[p.i%W,p.i/W|0]),done=[];
+  for(const i of [...Array(N).keys()].map(k=>k+1).sort((a,b)=>SIZE[b]-SIZE[a])){let best=null,bs=-1;
+    for(const c of cand){if(c.used)continue;let v=9;for(const j of done)v=Math.min(v,Math.hypot(...c.lab.map((x,k)=>x-LAB[j][k]))*(1+Math.hypot(pos[i][0]-pos[j][0],pos[i][1]-pos[j][1])/28));if(v>bs){bs=v;best=c}}
+    best.used=1;COL[i]=oklch(best.L,best.C,best.h);LAB[i]=best.lab;done.push(i)}
+}
+const hero=()=>sim?sim.me||sim.bet:sel;               // 赤く塗る県（自分、または予想した県）
+let TEAM=[]; // 同盟どうしは同じ色。自分と直接同盟している県は赤、ほかは組の中でいちばん大きい県の色
+function teams(){TEAM=[];if(!sim)return;const h=hero(),f=(c,t)=>{TEAM[c.id]=t;for(const k in c.ally)if(!TEAM[k])f(sim.nat[k],t)};TEAM[h]=h;for(const k in sim.nat[h].ally)TEAM[k]=h;
+  for(const c of sim.alive().sort((a,b)=>SIZE[b.id]-SIZE[a.id]))if(!TEAM[c.id])f(c,c.id)}
+const colOf=i=>{const t=TEAM[i]||i;return t===hero()?MINE:COL[t]},css=i=>`rgb(${colOf(i).map(Math.round)})`;
+const inkOn=i=>{const c=colOf(i);return c[0]*.3+c[1]*.59+c[2]*.11>125?"#13222b":"#fff"};
+
+// ===== 地図の下地：細かい点に分け、六角形のマスの境目・海岸・起伏を先に計算しておく =====
+const S=3,BW=W*S,BH=H*S;
+const buf=document.createElement("canvas");buf.width=BW;buf.height=BH;const bg=buf.getContext("2d"),img=bg.createImageData(BW,BH),px=new Uint32Array(img.data.buffer);
+const seaC=document.createElement("canvas");seaC.width=W;seaC.height=H;
+const rgb=(r,gg,b)=>(255<<24)|(Math.min(255,b)<<16)|(Math.min(255,gg)<<8)|Math.min(255,r);
+const QUAD=[];
+for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const i=x+y*W;if(HOME[i]||HOME[i+1]||HOME[i+W]||HOME[i+W+1])QUAD.push(i)}
+const SUB=new Int32Array(QUAD.length*9),SHD=new Float32Array(QUAD.length*9),NEAR=new Int32Array(QUAD.length*9),WT=[];
+for(let b=0;b<3;b++)for(let a=0;a<3;a++){const u=a/3,v=b/3;WT.push([(1-u)*(1-v),u*(1-v),(1-u)*v,u*v])}
+{
+  const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5;return s-Math.floor(s)};
+  const no=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;return (hsh(a,b)*(1-u)+hsh(a+1,b)*u)*(1-v)+(hsh(a,b+1)*(1-u)+hsh(a+1,b+1)*u)*v};
+  const e=(a,b)=>no(a/9,b/9)*.7+no(a/4,b/4)*.3,sh=new Float32Array(W*H).fill(1);
+  for(const q of QUAD)for(const i of[q,q+1,q+W,q+W+1]){const x=i%W,y=i/W|0;sh[i]=1+(e(x,y)-e(x+1.2,y+1.2))*.8}
+  QUAD.forEach((q,n)=>{const x=(q%W)*S+1,y=(q/W|0)*S+1;for(let k=0;k<9;k++){const a=k%3,b=k/3|0,w=WT[k];SUB[n*9+k]=x+a+(y+b)*BW;NEAR[n*9+k]=q+(a>1?1:0)+(b>1?W:0);SHD[n*9+k]=sh[q]*w[0]+sh[q+1]*w[1]+sh[q+W]*w[2]+sh[q+W+1]*w[3]}});
+  const D=new Int16Array(W*H).fill(99),q=[...COAST];for(const i of LAND)D[i]=0; // 岸に近い海を明るく
+  for(let h=0;h<q.length;h++){const i=q[h];if(D[i]>12)continue;for(const d of NB){const j=i+d;if(j>=0&&j<W*H&&Math.abs(j%W-i%W)<2&&D[j]>D[i]+1){D[j]=D[i]+1;q.push(j)}}}
+  const c=seaC.getContext("2d"),m=c.createImageData(W,H),p=new Uint32Array(m.data.buffer);
+  for(let i=0;i<W*H;i++){const x=i%W,y=i/W|0,k=Math.max(0,1-D[i]/12),edge=Math.min(1,Math.min(x,y,W-1-x,H-1-y)/10);p[i]=(Math.round(k*k*105*edge)<<24)|0xe0c67a}
+  c.putImageData(m,0,0);
+}
+// 陸の点ごとに、どの六角形か・となりの六角形までの近さ・海岸かどうかを記録する
+const HX=new Int16Array(BW*BH).fill(-1),LP=[];
+QUAD.forEach((q,n)=>{const c=[q,q+1,q+W,q+W+1],on=c.map(i=>HOME[i]>0?1:0);for(let k=0;k<9;k++){const w=WT[k];if(w[0]*on[0]+w[1]*on[1]+w[2]*on[2]+w[3]*on[3]<=.5)continue;const j=SUB[n*9+k];let h=hexAt((j%BW+.5)/S,((j/BW|0)+.5)/S);if(!HEXC[h]?.length){const m=NEAR[n*9+k];h=CHEX[HOME[m]>0?m:c[on.indexOf(1)]]}HX[j]=h;LP.push(j,n*9+k)}});
+const LN=LP.length/2,LJ=new Int32Array(LN),LH=new Int16Array(LN),LS=new Float32Array(LN),LA=new Int16Array(LN).fill(-1),LB=new Int16Array(LN).fill(-1),LD=new Uint8Array(LN),LC=new Uint8Array(LN);
+for(let n=0;n<LN;n++){const j=LP[n*2],h=HX[j];LJ[n]=j;LH[n]=h;LS[n]=SHD[LP[n*2+1]];for(let d=1;d<=4;d++)for(const v of[1,-1,BW,-BW,BW+1,BW-1,-BW+1,-BW-1]){const o=HX[j+v*d];if(o<0||o===undefined){if(d<3&&!LC[n])LC[n]=d}else if(o!==h){if(LA[n]<0){LA[n]=o;LD[n]=d}else if(o!==LA[n]&&LB[n]<0)LB[n]=o}}}
+const HO=new Int8Array(HEXN).fill(-1),heat=new Uint8Array(HEXN),cntr=new Uint8Array(N+1);
+function owners(reset){const own=sim?sim.own:HOME; // 六角形の持ち主＝いちばん多くのマスを持つ国
+  for(const h of HEXES){const l=HEXC[h];let b=HO[h]>0&&!reset?HO[h]:own[l[0]];for(const i of l)cntr[own[i]]++;for(const i of l)if(cntr[own[i]]>cntr[b])b=own[i];for(const i of l)cntr[own[i]]=0;if(reset){HO[h]=b;heat[h]=0}else if(b!==HO[h]){HO[h]=b;heat[h]=9}else if(heat[h])heat[h]--}}
+const terC=document.createElement("canvas");terC.width=BW;terC.height=BH; // 山と森の絵
+{ const c=terC.getContext("2d");for(const h of HEXES)if(TER[h]&&HEXC[h].length>12){const[x,y]=hexXY(h).map(v=>v*S);
+    if(TER[h]===1){for(const[a,b,z]of[[-4,1,.75],[2.5,0,1]]){c.fillStyle="#6b5b4d";c.beginPath();c.moveTo(x+a-6*z,y+b+5*z);c.lineTo(x+a,y+b-7*z);c.lineTo(x+a+6*z,y+b+5*z);c.fill();c.fillStyle="#47392f";c.beginPath();c.moveTo(x+a,y+b-7*z);c.lineTo(x+a+6*z,y+b+5*z);c.lineTo(x+a+1*z,y+b+5*z);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(x+a-2.2*z,y+b-2.6*z);c.lineTo(x+a,y+b-7*z);c.lineTo(x+a+2.2*z,y+b-2.6*z);c.lineTo(x+a,y+b-3.6*z);c.fill()}}
+    else for(const[a,b]of[[-4,0],[3,-2],[1,4]]){c.fillStyle="#1f5a3a";c.beginPath();c.moveTo(x+a-3,y+b+2.5);c.lineTo(x+a,y+b-4.5);c.lineTo(x+a+3,y+b+2.5);c.fill()}}
+}
+// 陸地のある範囲だけを画面いっぱいに映す
+const BX0=LAND.reduce((a,i)=>Math.min(a,i%W),W)-3,BX1=LAND.reduce((a,i)=>Math.max(a,i%W),0)+4,BY0=(LAND[0]/W|0)-3,BY1=(LAND[LAND.length-1]/W|0)+4;
+
+// ===== 状態 =====
+let sim=null,mode="setup",sel=13,target=null,speed=1,lastSpeed=1,cnt=0,labels=[],view={s:1,x:0,y:0},base={s:1,x:0,y:0},area={x:0,y:0,w:1,h:1},cam=null,free=false;
+let vals=[],dirty=true,ink=true,sound=store.get("tdfk-snd",true),caps=[],capT=0,feed=[],abil=store.get("tdfk-abil",true),shown=new Set(),bub={},front=new Map(),booms=[];
+const secs=t=>Math.max(1,Math.ceil(t/TEMPO)),clock=t=>{const s=Math.round(t/TEMPO);return s<60?s+"秒":`${s/60|0}分${s%60}秒`},needTech=()=>{const c=sim?.me&&sim.nat[sim.me];return !!c&&c.alive&&!c.res&&sim.avail(c).length>0}; // 表示の秒は1倍の速さのとき
+let ways=store.get("tdfk-ways",null),autoT=store.get("tdfk-autot",false),war=null; // ways：使う勝ち方 autoT：技術をおまかせ war：くり返し攻撃の相手
+if(!Array.isArray(ways)||!(ways=ways.filter(k=>["land","science","culture"].includes(k))).length)ways=["land","science","culture"];
+const hard=l=>l===3?-1:l; // 難しさの順番
+let mine=store.get("tdfk-mine",null);if(!mine||!Array.isArray(mine.v)||mine.v.length!==N)mine={title:"",v:DATA.pop.slice()};
+const whoT=()=>{$("who").innerHTML=NAMES.map((n,i)=>`<option value="${i+1}">${rec[i+1]?"★":""}${n}</option>`).join("")};
+$("vals").innerHTML=NAMES.map((n,i)=>`<label for="v${i}">${n}<input id="v${i}" type="number" inputmode="decimal" min="0" step="any"></label>`).join("");
+let lvl=store.get("tdfk-lvl",1);if(!LEVEL[lvl])lvl=1;let rec=store.get("tdfk-rec",{})||{}; // rec：クリアした県の記録
+const HOW={land:"制覇",science:"科学",culture:"文化"},SAVE="tdfk-save";
+const put=(e,x)=>{if(e.h!==x)e.innerHTML=e.h=x}; // 中身が変わったときだけ書きかえる（押している途中のボタンを消さない）
+const fmt=v=>sim?.real?(v/=RULE.perMan,v>=1e4?(v/1e4).toFixed(2)+"億":v>=10?Math.round(v)+"万":v.toFixed(1)+"万"):v>=1e4?(v/1e4).toFixed(v>=1e6?0:1)+"万":Math.round(v).toLocaleString();
+const fmtP=x=>x>=100?Math.round(x).toLocaleString()+"万人":x.toFixed(1)+"万人";
+const fy=v=>v>=1e4?(v/1e4).toFixed(1)+"兆円":Math.round(v).toLocaleString()+"億円";
+const getVals=()=>{const d=$("data").value;return d==="mine"?mine.v:d==="even"?Array(N).fill(1):d==="rand"?NAMES.map(()=>.03+Math.random()**2):DATA[d]};
+const heading=()=>({pop:"人口＝兵力バトル",gdp:"GDP＝兵力バトル",area:"面積＝兵力バトル",even:"全県互角バトル",rand:"ランダム兵力バトル",mine:mine.title||"オリジナル兵力バトル"})[$("data").value];
+const esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function show(id){for(const k of["setup","hud","end"])$(k).hidden=k!==id;const game=id!=="setup";$("share").hidden=$("vicB").hidden=!game;if(!game)$("vicSide").hidden=true;toolbar()}
+function toolbar(){const on=!$("hud").hidden;$("mine").textContent=sim&&!sim.me?"予想":"自分";for(const b of $("tools").children)if(!["fit","menuB"].includes(b.id))b.hidden=!on}
+function setup(){keep();mode="setup";sim=null;whoT();cont();target=null;cam=null;front.clear();owners(true);show("setup");$("board").hidden=true;$("left").textContent=`クリア ${Object.keys(rec).length}/47県`;caps=[];feed=[];drawFeed();$("cap").textContent="";$("big").hidden=true;labels=[];pick(sel);layout();relabel(true)}
+function pick(i){sel=i;$("who").value=i;const d=$("data").value,v=d==="mine"?mine.v:DATA[d],rk=a=>a.filter(x=>x>a[i-1]).length+1;$("edit").hidden=d!=="mine";$("title").textContent=heading();
+  const x=v?.[i-1],first=v?`兵力 <b>${d==="pop"?fmtP(x):d==="gdp"?fy(x):d==="area"?x.toLocaleString()+"km²":x.toLocaleString()}</b>（全国${rk(v)}位）`:`兵力 <b>${d==="even"?"みんな同じ":"毎回変わる"}</b>`;
+  const w0=rec[i];$("facts").innerHTML=`<p>${first}${w0?"　<b>★クリアずみ</b>":""}</p>`+(abil?`<p>能力 <b>${ABIL[i-1][0]}</b>　${abilText(i)}</p>`:"");const w=rec[i],L=LEVEL[lvl];$("lvl").value=lvl;$("lvlN").textContent=(w?`★クリアずみ：${HOW[w.how]}勝利・${clock(w.n*TURN)}・${LEVEL[w.lvl].name}。　`:"")+(L.safe?`${L.name}：最初の約${secs(L.safe*TURN)}秒は、こちらから攻めない限り攻められません。${L.help>1?"弱い県ほど強くなる助けもあります。":""}`:`${L.name}：最初からねらわれます。弱い県への助けもありません。`);ink=dirty=true}
+function begin(play){sim.bet=sel;target=null;caps=[];feed=[];drawFeed();front.clear();shown.clear();owners(true);acc=0;tab="war";war=null;$("cap").textContent="";$("ctl").hidden=!play;$("offer").hidden=true;show("hud");$("title").textContent={pop:"人口バトル",gdp:"GDPバトル",area:"面積バトル",even:"互角バトル",rand:"ランダムバトル"}[$("data").value]||heading();}
+function start(play){
+  vals=getVals().slice();sim=new Sim(vals,play?sel:0,abil,$("data").value==="pop",lvl,ways.slice());begin(play);mode="count";cnt=3;
+  setSpeed(1);relabel(true);hud();layout();if(play){view=closeUp();free=true}beep(440,.08);
+}
+function setSpeed(s){speed=s;if(s)lastSpeed=s;spT()}
+
+// ===== 音 =====
+let ac;function beep(f,d,ty="square",f2){if(!sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.05,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+
+// ===== 画面の配置とカメラ =====
+function layout(keep){
+  const w=innerWidth,h=innerHeight,r=Math.min(3,devicePixelRatio||1),side=w>=1000||(w>h*1.25&&h<600);
+  document.body.classList.toggle("side",side);document.body.classList.toggle("low",side&&h<600);
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  const p=[...document.querySelectorAll(".panel")].find(e=>!e.hidden),t=$("top").offsetHeight,sw=$("ui").offsetWidth,bd=$("board").hidden?0:$("board").offsetHeight;
+  area=side?{x:sw,y:0,w:w-sw,h}:{x:0,y:t,w,h:Math.max(160,h-t-bd-(p?p.offsetHeight:0))};
+  Object.assign($("stage").style,{left:area.x+"px",top:area.y+"px",width:area.w+"px",height:area.h+"px"});
+  const m=side?16:4,s=Math.max(.4,Math.min((area.w-m*2)/(BX1-BX0),(area.h-m*2)/(BY1-BY0)));
+  base={s,x:area.x+(area.w-(BX1-BX0)*s)/2-BX0*s,y:area.y+(area.h-(BY1-BY0)*s)/2-BY0*s};
+  $("feed").style.top=base.y+98*s-area.y+"px";$("feed").style.left=Math.max(8,base.x+BX0*s-area.x+4)+"px";
+  if(!keep||!free){if(mode!=="count"||!keep)view={...base};free=false;cam=null}dirty=true;
+}
+function closeUp(){ // 自分の土地と、そのまわりが入る大きさ
+  const o=hero(),own=sim?sim.own:HOME;let x0=W,x1=0,y0=H,y1=0;for(const i of LAND)if(own[i]===o){const x=i%W,y=i/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  if(x1<x0)return{...base};const s=Math.max(base.s,Math.min(base.s*4,area.w/(x1-x0+64),area.h/(y1-y0+64)));
+  return{s,x:area.x+area.w/2-(x0+x1)/2*s,y:area.y+area.h/2-(y0+y1)/2*s};
+}
+const go=v=>{if(calm)view={...v};else cam=v;dirty=true};
+const clampView=()=>{const m=80;view.s=Math.max(base.s*.8,Math.min(base.s*8,view.s));view.x=Math.min(area.x+area.w-m,Math.max(area.x+m-W*view.s,view.x));view.y=Math.min(area.y+area.h-m,Math.max(area.y+m-H*view.s,view.y));free=true;cam=null;dirty=true};
+const zoom=(cx,cy,k)=>{const s=Math.max(base.s*.8,Math.min(base.s*8,view.s*k));k=s/view.s;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=s;clampView()};
+const pts=new Map();let moved=0;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY])});
+cv.addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];pts.set(e.pointerId,n);
+  if(pts.size===2){const q=[...pts].find(([k])=>k!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(n[0]-q[0],n[1]-q[1]);if(a>4)zoom((n[0]+q[0])/2,(n[1]+q[1])/2,b/a);view.x+=(n[0]-o[0])/2;view.y+=(n[1]-o[1])/2;moved=99;clampView()}
+  else{moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved>9){view.x+=n[0]-o[0];view.y+=n[1]-o[1];clampView()}}});
+const up=e=>{if(!pts.delete(e.pointerId))return;if(e.type==="pointerup"&&moved<=9&&!pts.size)tap(e.clientX,e.clientY)};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
+function tap(x,y){ // 小さい県も選べるように、近くの陸をさがす
+  const cx=(x-view.x)/view.s,cy=(y-view.y)/view.s,R=Math.max(1.5,14/view.s);let best=-1,bd=R*R;
+  for(const i of LAND){const dx=i%W+.5-cx,dy=(i/W|0)+.5-cy,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}
+  if(best<0){target=null;hud();return}
+  const hx=CHEX[best],o=HO[hx];if(mode==="setup"){pick(HOME[best]);beep(600,.05);return}
+  if(sim&&sim.own[best]!==o)best=HEXC[hx].find(i=>sim.own[i]===o)??best; // 見えている色の国を選ぶ
+  if(!sim||!sim.me)return;
+  if(o===sim.me)target=null;
+  else if(!o&&mode==="run"&&sim.attack(sim.me,0,$("pct").value/100)){beep(330,.06);target=null}
+  else{target={cell:best,o};if(tab!=="arms")tab="war"}
+  hud();
+}
+
+// ===== 操作 =====
+const act=(ok,msg)=>{if(ok){beep(330,.08);sim.scan()}else say(msg);hud()};
+const sent=ok=>{if(ok){say(`${NAMES[target.o-1]||"空き地"}へ攻撃！`);target=null;sentT=sim.t}return ok};let sentT=-1; // 送ったら相手の選択を外し、次の手を選べるようにする
+$("atk").onclick=()=>{if(target)act(sent(sim.attack(sim.me,sim.own[target.cell],$("pct").value/100)),"国境が接していません")};
+$("grd").onclick=()=>{const c=sim?.nat[sim.me];if(!c?.alive||mode!=="run")return;sim.guard(sim.me,!c.guard);beep(c.guard?260:390,.12,"triangle");say(c.guard?"守りを固めた！":"守りを解いた");hud()};
+const aim=o=>{const l=labels[o];if(!l)return;target={cell:LAND.reduce((a,i)=>sim.own[i]===o&&Math.hypot(i%W-l.x,(i/W|0)-l.y)<Math.hypot(a%W-l.x,(a/W|0)-l.y)?i:a,0),o};const X=view.x+l.x*view.s,Y=view.y+l.y*view.s;if(X<area.x+30||X>area.x+area.w-30||Y<area.y+30||Y>area.y+area.h-60)go({s:view.s,x:view.x+area.x+area.w/2-X,y:view.y+area.y+area.h/2-Y});hud()};
+// くり返し攻撃：兵が半分まで戻るたびに、同じ相手へ送り直す
+function autoWar(){if(!war)return;const c=sim.nat[sim.me],d=sim.nat[war.o],n=d.name,end=t=>{war=null;if(t)say(t)};
+  if(!c.alive||!d.alive||sim.allied(c.id,d.id))return end();if(!sim.adj[c.id*48+d.id])return end(`${n}と国境が離れました`);
+  if(c.guard||c.inc>c.T*.35||sim.A[c.id*48+d.id]>20||c.T<sim.cap(c)*.5)return;sim.attack(c.id,d.id,war.f);sim.scan()}
+$("war").addEventListener("click",e=>{if(e.target.id==="stopA"){war=null;hud()}});
+$("rep").onclick=()=>{if(!target)return;const o=sim.own[target.cell],f=$("pct").value/100;if(sim.attack(sim.me,o,f)){war={o,f};act(sent(true))}else act(false,"国境が接していません")};
+$("tgt").onclick=e=>{if(e.target.id==="clr"){target=null;hud();return}const o=e.target.closest("[data-o]")?.dataset.o;if(o&&sim.nat[o].alive){beep(600,.05);aim(+o)}};
+$("work").onclick=e=>{const k=e.target.closest("button")?.dataset.k,c=sim?.nat[sim.me];if(k&&mode==="run"&&sim.build(c,k)){beep(523,.12,"triangle",1046);events();hud()}};
+let advK="",advH=""; // おすすめの相手：いまの兵で多く取れそうな、となりの県
+function advise(c){const f=$("pct").value/100,k=[sim.alive().length,mode,Math.floor(sim.t/2),f,c.id,Object.keys(c.ally)].join();if(k===advK)return advH;advK=k;
+  const nb=sim.alive().filter(d=>d.id!==c.id&&sim.adj[c.id*48+d.id]&&!sim.allied(c.id,d.id)),l=nb.map(d=>[d,sim.odds(c.id,d.id,f)]).filter(q=>q[1]>=.1).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const at=i=>i===47?{x:0,y:H}:labels[i]; // 沖縄は左上の枠に描いているので、本当の方角（南西）で近さを測る
+  const far=nb.length||!labels[c.id]?[]:sim.alive().filter(d=>d.id!==c.id&&!sim.allied(c.id,d.id)&&labels[d.id]).map(d=>[d,sim.odds(c.id,d.id,f),Math.hypot(at(d.id).x-at(c.id).x,at(d.id).y-at(c.id).y)]).filter(q=>q[1]>=.2).sort((a,b)=>a[2]-b[2]).slice(0,3); // 海に囲まれた県には、船で行ける近い相手
+  const row=(t,q)=>`<div class="adv"><small>${t}</small>${q.map(([d,v])=>`<button data-o="${d.id}"><b>${short(d.id)}</b> ${Math.round(v*100)}%</button>`).join("")}</div>`;
+  return advH=l.length?row("おすすめ<br>の相手",l):far.length?row("船で<br>攻める",far):`<p class="note">${nb.length?"いま勝てそうな相手はいません。力をためよう。":"地図の県をタップして相手をえらぼう。"}</p>`}
+let tab="war";const NM={hire:"徴兵",gdp:"産業",wpn:"武器",wall:"城壁"};
+$("tabs").onclick=e=>{const t=e.target.closest("button")?.dataset.t;if(t){tab=tab===t?"war":t;if(tab!=="war"&&tab!=="arms")target=null;hud()}};
+$("shop").onclick=e=>{const b=e.target.closest("button"),c=sim?.nat[sim.me];if(!b||mode!=="run")return;const k=b.dataset.k,q=b.dataset.g;
+  if(q){if(sim.setGov(c,q)){beep(600,.1,"triangle",900);say(`「${GOV[q].name}の国」になった！`)}else if(c.gov!==q)say(`あと${secs(c.govT+GOVCD-sim.t)}秒は変えられません`)}
+  else if(sim.buy(c,k)){beep(700,.07,"triangle",1050);say(k==="hire"?"兵を補充した！":`${NM[k]}がレベル${c.lv[k]}に！`)}hud()};
+const ORDER=["write","farm","iron","gun","steam","rail","sail","castle","bank","med","fly","robo","rocket","elec","net","ship"],bestTech=()=>{const a=sim.avail(sim.nat[sim.me]),w=sim.ways.length===1&&sim.ways[0]==="culture"?["write","sail","castle","bank","elec","net",...ORDER]:ORDER;return w.find(k=>a.includes(k))};
+const techText=k=>{const q=TECH[k];return q.win?"完成すると科学勝利":q.arm?`${ARMS[q.arm].name}を解禁`:fxText(q.fx)};
+const study=k=>{if(sim?.me&&sim.research(sim.nat[sim.me],k)){beep(560,.09,"triangle",840);events();hud();return true}};
+$("pickT").onclick=e=>{const k=e.target.closest("button")?.dataset.k;if(!k)return;const first=!sim.nat[sim.me].res;if(study(k)&&first){tab="war";if(mode==="run")setSpeed(lastSpeed);hud()}};
+$("treeB").onclick=()=>{drawTree();$("treeDlg").showModal();const n=$("tree").querySelector(".now,.open");if(n)$("treeW").scrollLeft=n.offsetLeft-60};$("treeX").onclick=()=>$("treeDlg").close();
+$("tree").onclick=e=>{const k=e.target.closest("button")?.dataset.k;if(!k)return;const first=!sim.nat[sim.me].res;if(study(k)){drawTree();if(first&&mode==="run"){$("treeDlg").close();tab="war";setSpeed(lastSpeed);hud()}}};
+function drawTree(){const c=sim.nat[sim.me],av=sim.avail(c),X=k=>TECH[k].col*180,Y=k=>28+TECH[k].row*90,L=[];
+  for(const k in TECH)for(const r of TECH[k].req){const a=X(r)+156,b=Y(r)+38,x=X(k),y=Y(k)+38,m=(a+x)/2;L.push(`<path d="M${a} ${b}H${m}V${y}H${x}" fill="none" stroke="${c.tech[r]?"#12618f":"#b9c7cf"}" stroke-width="3"/>`)}
+  $("treeN").textContent=`いまの科学力 ${Math.round(sim.science(c))}。青い枠の技術を選べます。`;
+  $("tree").innerHTML=`<svg width="1056" height="290">${L.join("")}</svg>`+[...CIV.names,"月へ"].map((n,i)=>`<h3 style="left:${i*180}px">${n}</h3>`).join("")+Object.keys(TECH).map(k=>{const s=c.tech[k]?"done":c.res===k?"now":av.includes(k)?"open":"";return`<button data-k="${k}" class="${s}" ${s==="open"?"":'aria-disabled="true"'} style="left:${X(k)}px;top:${Y(k)}px"><b>${TECH[k].name}</b>${techText(k)}<br>${s==="done"?"研究ずみ":s?`あと${secs(sim.turns(c,k)*TURN)}秒`:""}</button>`}).join("")}
+const PATH=(()=>{const s=new Set(),f=k=>{s.add(k);TECH[k].req.forEach(f)};f("ship");return[...s]})(); // 宇宙船までに必要な技術
+const moon=c=>(PATH.filter(k=>c.tech[k]).length+(PATH.includes(c.res)?Math.min(1,c.sp/TCOST[TECH[c.res].col]):0))/PATH.length;
+function vic(){const al=sim.alive(),h=sim.nat[hero()],rows=[["land","制覇",`土地の${WIN.land*100}%を取る`,c=>c.n/LAND.length/WIN.land,c=>(c.n/LAND.length*100).toFixed(0)+"%"],["science","科学","技術を進めて、月へ行く宇宙船を完成させる",moon,c=>Math.floor(moon(c)*100)+"%"],["culture","文化",`文化力を${WIN.culture}ためる。名所が多いほど速い`,c=>c.cul/WIN.culture,c=>Math.floor(c.cul)]];
+  if(!sim.ways.length)return`<p style="display:block">最後の1県になるまで続きます</p>`;return rows.filter(q=>sim.ways.includes(q[0])).map(([,t,d,f,v])=>{const top=al.reduce((a,b)=>f(a)>=f(b)?a:b),l=h.alive&&h!==top?[top,h]:[top];return`<div><h3>${t} <small>${d}</small></h3>${l.map(c=>`<p><span>${c.name}</span><i style="--c:${css(c.id)};width:${Math.min(100,f(c)*100).toFixed(1)}%"></i><span>${v(c)}</span></p>`).join("")}</div>`}).join("")}
+$("vicB").onclick=()=>{if(!sim)return;$("vicAll").innerHTML=vic();$("siteL").innerHTML=SITES.map((z,i)=>`<li style="--c:${css(sim.site[i])}"><b>${z.name}</b>${NAMES[sim.site[i]-1]}・${fxText(z.fx)}</li>`).join("");$("wonL").innerHTML=Object.keys(WONDER).map(k=>{const q=WONDER[k],o=sim.won[k];return`<li style="--c:${o?css(o):"#c9d6dd"}"><b>${q.name}</b>${o?NAMES[o-1]:`まだない（「${TECH[q.req].name}」が必要）`}・${fxText(q.fx)}</li>`}).join("");$("vicDlg").showModal()};$("vicX").onclick=()=>$("vicDlg").close();
+const RATE=[.5,1,2,4],spT=()=>$("spd").textContent=`速さ ${lastSpeed===.5?"½":lastSpeed}倍`;
+function askTech(){if(autoT){study(bestTech());return}setSpeed(0);tab="tech";beep(620,.1,"triangle",930);say("研究する技術をえらぼう");hud()} // 技術が選べるようになったら自動で止める。選ぶと study が動かし直す
+$("next").onclick=()=>{if(mode!=="run")return;if(needTech())return askTech();setSpeed(speed?0:lastSpeed);hud()};
+$("spd").onclick=()=>{lastSpeed=RATE[(RATE.indexOf(lastSpeed)+1)%RATE.length];if(speed)setSpeed(lastSpeed);spT()};
+$("arms").onclick=e=>{const k=e.target.closest("button")?.dataset.k;if(!k||mode!=="run")return;if(!target){say("先に相手の県をタップ");return}const w=sim.why(sim.me,target.cell,k);if(w)say(w);else{sim.fire(sim.me,target.cell,k);beep(180,.2,"sawtooth",60)}hud()};
+$("sea").onclick=()=>{if(target)act(sent(sim.sail(sim.me,target.cell,$("pct").value/100)),"いまは船を出せません（同時に出せる数に上限あり）")};
+$("ally").onclick=()=>{if(!target)return;const o=sim.own[target.cell];if(!o)return;
+  if(sim.allied(sim.me,o)){sim.endAlly(sim.me,o,sim.me);hud();return}
+  const r=sim.propose(sim.me,o);if(r===false)say(`${NAMES[o-1]}に断られた…`);if(r===null)say("少し待ってからもう一度");hud()};
+$("yes").onclick=()=>{if(sim?.offer){sim.makeAlly(sim.me,sim.offer.from);sim.offer=null;sim.offerCd=sim.t+30;hud()}};
+$("no").onclick=()=>{if(sim){sim.offer=null;sim.offerCd=sim.t+30;hud()}};
+$("pctB").onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v){$("pct").value=v;hud()}};$("who").onchange=e=>pick(+e.target.value);
+$("data").onchange=()=>{pick(sel);if($("data").value==="mine")openDlg();layout()};
+$("play").onclick=()=>start(true);$("watch").onclick=()=>start(false);$("back").onclick=setup;$("again").onclick=()=>start(!!sim.me);
+$("quit").onclick=()=>{$("menuDlg").close();setup()};// 更新ボタン（アプリの中だけ）。App はアプリ側の機能で、結果は appUpdate に返ってくる
+let updV=0;const updT=(t,n=0)=>{updV=n;$("upd").textContent=t;$("upd").disabled=t.endsWith("…");for(const b of["upd","menuB"])$(b).classList.toggle("go2",!!n);$("menuB").textContent=n?"更新あり":"メニュー"};
+if(window.App?.update){$("upd").hidden=false;updT(`更新を確認（いま版${window.GAMEV}）`);
+  window.appUpdate=(s,v,why,manual)=>{if(s==="ready")updT(`版${v}に更新する`,v);else if(manual)updT(s==="latest"?`最新です（版${v}）`:`${why}。もう一度`)};
+  $("upd").onclick=()=>{if(updV){keep();App.apply()}else{updT("調べています…");App.update(true)}};App.update(false)}
+$("menuB").onclick=()=>{$("quit").hidden=!sim;$("menuDlg").showModal()};$("menuX").onclick=()=>$("menuDlg").close();
+const wayT=()=>{for(const b of $("ways").children)b.setAttribute("aria-pressed",ways.includes(b.dataset.w))};wayT();
+$("ways").onclick=e=>{const w=e.target.closest("button")?.dataset.w;if(!w)return;const n=ways.includes(w)?ways.filter(k=>k!==w):[...ways,w];if(!n.length)return say("勝ち方は1つ以上えらんでね");ways=n;store.set("tdfk-ways",ways);wayT();beep(600,.05)};
+const autT=()=>$("autoT").textContent=`技術：${autoT?"おまかせ（止まらない）":"自分でえらぶ（止まる）"}`;autT();$("autoT").onclick=()=>{autoT=!autoT;store.set("tdfk-autot",autoT);autT()};
+$("howB").onclick=()=>$("howDlg").showModal();$("menuHow").onclick=()=>{$("menuDlg").close();$("howDlg").showModal()};$("howX").onclick=()=>$("howDlg").close();
+$("fit").onclick=()=>{free=false;go(base)};$("mine").onclick=()=>{const v=closeUp();free=true;go(v)};
+$("lvl").onchange=e=>{lvl=+e.target.value;store.set("tdfk-lvl",lvl);pick(sel);layout()};
+$("cont").onclick=()=>resume(store.get(SAVE,null));
+const sndT=()=>$("snd").textContent=sound?"音：あり":"音：なし";$("snd").onclick=()=>{sound=!sound;store.set("tdfk-snd",sound);sndT()};sndT();
+function openDlg(){$("ttl").value=mine.title;mine.v.forEach((v,i)=>$("v"+i).value=v);$("dlg").showModal()}
+$("abUl").innerHTML=NAMES.map((n,i)=>`<li><b>${n}「${ABIL[i][0]}」</b>${abilText(i+1)}</li>`).join("");
+const abT=()=>{$("abOn").textContent=abil?"能力：あり":"能力：なし";$("abOn").setAttribute("aria-pressed",abil)};abT();
+$("abOn").onclick=()=>{abil=!abil;store.set("tdfk-abil",abil);abT();pick(sel);layout()};$("abList").onclick=()=>$("abDlg").showModal();$("abX").onclick=()=>$("abDlg").close();
+$("edit").onclick=openDlg;$("cancel").onclick=()=>$("dlg").close();
+$("frm").onsubmit=e=>{e.preventDefault();mine={title:$("ttl").value.trim(),v:NAMES.map((_,i)=>Math.max(0,+$("v"+i).value||0))};store.set("tdfk-mine",mine);$("dlg").close();pick(sel)};
+addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&mode==="run"&&(e.target===document.body||e.target.id==="next")&&!document.querySelector("dialog[open]")){e.preventDefault();$("next").click()}});
+
+// ===== お知らせ：大事なことは大きく、ほかは左の一覧に =====
+function say(t,c=""){caps.push([t,c]);if(caps.length>3)caps.splice(0,caps.length-3)}
+function news(t,c,big){feed.push([t,c,performance.now()]);if(feed.length>4)feed.shift();drawFeed();if(big)say(t,c==="fall"?"fall":"")}
+function drawFeed(){$("feed").innerHTML=feed.map(([t,c])=>`<li class="${c}">${t}</li>`).join("")}
+function showCap(now){if(feed.length&&now-feed[0][2]>7000){feed.shift();drawFeed()}
+  if(now<capT||!caps.length){if(now>capT+900&&$("cap").textContent)$("cap").textContent="";return}
+  const[t,c]=caps.shift(),e=$("cap");e.className="cap "+c;e.textContent=t;void e.offsetWidth;e.classList.add("show");capT=now+(caps.length?550:1100)}
+function events(){for(const e of sim.ev.splice(0)){const a=NAMES[e.a-1],b=NAMES[(e.b||1)-1],h=hero(),my=e.a===h||e.b===h,few=sim.alive().length<=8,m=my?"mine":"";
+  if(e.k==="fall"){news(a+"が脱落","fall",my||few);beep(220,.25,"sawtooth",70);if(e.a===sim.me){$("ctl").hidden=true;$("offer").hidden=true;target=null;acc=0;setSpeed(2);toolbar();hud();layout()}}
+  if(e.k==="ally")news(my?`${e.a===h?b:a}と同盟！同じ色になったよ`:`${a}と${b}が同盟！`,m,my);if(e.k==="unally")news(`${a}と${b}の同盟が終了`,m,my);
+  if(e.k==="betray")news(`${a}が${b}を裏切った！`,"fall",my||few);
+  if(e.k==="land"&&(my||few))news(`${a}が${b}に上陸！`,m,my);
+  if(e.k==="civ"){news(e.a===sim.me?`${CIV.names[e.r-1]}に入った！`:`${a}が${CIV.names[e.r-1]}へ！`,m,my);if(e.a===sim.me)beep(440,.3,"triangle",880)}
+  if(e.k==="boom"){booms.push({...e,t:performance.now()});if(e.r>5)beep(120,.25,"sawtooth",40)}
+  if(e.k==="raid"&&(e.u==="jet"||e.u==="msl"||e.u==="tank"))news(`${a}の${ARMS[e.u].name}が来た！`,"fall",true);
+  if(e.k==="stop"&&my)news(`${a}が${ARMS[e.u].name}を迎撃！`,m,true);
+  if(e.k==="rank"&&(my||e.r>=4)){news(`${a}が「${RANKS[e.r].name}」に成長！`,m,true);if(e.a===sim.me){beep(523,.1);setTimeout(()=>beep(784,.18),110)}}
+  if(e.k==="tech"&&e.a===sim.me){news(`「${TECH[e.id].name}」を研究した！`,m,!TECH[e.id].civ);beep(660,.1,"triangle",990)}
+  if(e.k==="site"&&e.b&&(my||few))news(`${a}が「${SITES[e.id].name}」を手に入れた！`,m,my);
+  if(e.k==="won"){news(`${a}が「${WONDER[e.id].name}」を完成！`,m,my);if(e.a===sim.me)beep(784,.2,"triangle",1175)}
+  if(e.k==="peace")news("ほかの県が攻めてくるようになった","fall",true);
+  if(e.k==="ship")news(`${a}が月へ行く宇宙船を作り始めた！`,"fall",true);
+  if(e.k==="nearCul")news(`${a}の文化勝利が近い！`,"fall",true);
+  if(e.k==="win")finish(e.a,e.how)}}
+const when=()=>{const n=Math.floor(sim.t/TURN)+1,y=yearOf(n);return[n,y<1?`紀元前${1-y}年`:`西暦${y}年`]};
+// ===== 途中の保存と「続きから」 =====
+const snap=()=>({sel,data:$("data").value,game:sim&&mode!=="end"?{vals,me:sim.me,abil:sim.abil,real:sim.real,lvl:sim.lvl,ways:sim.ways,s:sim.save()}:null});
+function keep(){if(sim&&mode==="run")store.set(SAVE,snap())}
+function cont(){const q=store.get(SAVE,null)?.game,b=$("cont");b.hidden=!q;if(q)b.innerHTML=`続きから<small>${NAMES[(q.me||q.s.bet)-1]}${q.me?"":"を予想して観戦"}・${clock(q.s.t)}経過</small>`}
+window.appSave=keep;setInterval(keep,5000);document.addEventListener("visibilitychange",()=>{if(document.hidden)keep()});addEventListener("pagehide",keep);
+// ===== 終わったあとのグラフ：勝った県と自分を目立たせ、ほかの強かった県は灰色にする =====
+let chK=0,chW=0;
+$("chM").onclick=e=>{const b=e.target.closest("button");if(b){chK=+b.dataset.m;chart(chW)}};
+function chart(w){
+  chW=w;for(const b of $("chM").children)b.setAttribute("aria-pressed",+b.dataset.m===chK);
+  // 記録を（時刻, 県ごとの値）にそろえる。古い保存データで記録がないところは飛ばす
+  const land=!chK,now=sim.nat.map(c=>c&&c.alive?c.n:0),pts=sim.hist.map((r,k)=>({t:k*sim.step*TURN,r:land?r:sim.log[k]?.[chK-1]})).filter(p=>p.r&&p.t<sim.t);pts.push({t:sim.t,r:land?now:sim.snap()[chK-1]});if(pts.length<2)pts.unshift(pts[0]);
+  const u=land?LAND.length/100:chK===1&&sim.real?RULE.perMan:1,hs=pts.map(p=>p.r.map(v=>v/u)),n=hs.length,h=hero(),peak=i=>hs.reduce((a,r)=>Math.max(a,r[i]),0);
+  const val=v=>land?v.toFixed(0)+"%":chK===1?fmt(v*u):fy(v).replace("円",""),tick=v=>land?v+"%":v?val(v).replace(/(\.\d*?)0+(?=\D)/,"$1").replace(/\.(?=\D)/,""):"0";
+  const X0=land?38:52,X1=Math.max(280,$("endC").clientWidth||330)-56,Y0=10,Y1=122,T0=pts[0].t,T1=Math.max(sim.t,T0+.1);
+  const ids=[...new Set([w,h,...NAMES.map((_,i)=>i+1).sort((a,b)=>peak(b)-peak(a))])].slice(0,5),mx=Math.max(1e-6,...ids.map(peak)),e=10**Math.floor(Math.log10(mx/2)),st=land?(mx>50?50:mx>25?25:mx>10?10:5):[1,2,5,10].map(q=>q*e).find(q=>mx/q<=4),top=Math.ceil(mx/st-1e-9)*st;
+  const x=k=>X0+(X1-X0)*(pts[k].t-T0)/(T1-T0),y=v=>Y1-(Y1-Y0)*v/top,col=i=>i===h?"#d9271c":i===w?"#13222b":"#93a3ad",boxes=[],lab=[];
+  for(const i of ids){let k=n-1;if(!hs[k][i]||i!==w)k=hs.reduce((a,r,q)=>r[i]>=hs[a][i]?q:a,0);const end=x(k)>X1-12,W0=short(i).length*13,b={x:end?X1+6:Math.max(X0,Math.min(X1-W0,x(k)-W0/2)),y:Math.max(Y0+4,y(hs[k][i])+(end?4:-6))-12,w:W0,h:15};
+    if(boxes.some(o=>hit(o,b))){if(i!==w&&i!==h)continue;const d=b.y>70?-4:4;while(boxes.some(o=>hit(o,b)))b.y+=d}boxes.push(b);lab.push(`<text class="n" x="${b.x.toFixed(1)}" y="${(b.y+12).toFixed(1)}">${short(i)}</text>`)}
+  const grid=[];for(let q=0;q<=Math.round(top/st);q++){const v=+(q*st).toPrecision(6);grid.push(`<path d="M${X0} ${y(v)}H${X1}" stroke="${v?"#e1e8ec":"#93a3ad"}"/><text x="${X0-6}" y="${y(v)+4}" text-anchor="end">${tick(v)}</text>`)}
+  $("endC").innerHTML=`<svg viewBox="0 0 ${X1+56} 142" role="img" aria-label="${["土地の割合","兵力","お金","生産力"][chK]}の移り変わり">${grid.join("")}<text x="${X0}" y="138">${T0?clock(T0):"開始"}</text><text x="${X1}" y="138" text-anchor="end">${clock(sim.t)}</text>`+ids.slice().reverse().map(i=>`<polyline fill="none" stroke="${col(i)}" stroke-width="${i===h||i===w?3:2}" stroke-linejoin="round" points="${hs.map((r,k)=>x(k).toFixed(1)+","+y(r[i]).toFixed(1)).join(" ")}"/>`).join("")+`<path id="endL" stroke="#13222b" stroke-dasharray="3 3"/>${lab.join("")}</svg>`;
+  const read=k=>{$("endL").setAttribute("d",`M${x(k)} ${Y0}V${Y1}`);$("endR").innerHTML=`<span>${clock(pts[k].t)}</span>`+ids.map(i=>`<span><i style="--c:${col(i)}"></i>${short(i)} ${hs[k][i]?val(hs[k][i]):"0"+(land?"%":"")}</span>`).join("")};read(n-1);
+  $("endC").onpointermove=$("endC").onpointerdown=e=>{const b=$("endC").getBoundingClientRect(),t=T0+((e.clientX-b.left)*(X1+56)/b.width-X0)/(X1-X0)*(T1-T0);read(pts.reduce((a,p,k)=>Math.abs(p.t-t)<Math.abs(pts[a].t-t)?k:a,0))};
+}
+// 勝負がついたあとも続ける：いま決まった勝ち方だけを外して、残りの県と戦う
+$("more1").onclick=()=>{if(!sim||mode!=="end")return;sim.ways=sim.ways.filter(k=>k!==sim.how);sim.over=0;sim.how="";sim.ev=[];target=null;tab="war";mode="run";setSpeed(0);show("hud");hud();layout(true);keep();say("「進める」で再開")};
+function finish(w,how){chK=0;$("more1").hidden=sim.alive().length<2||!!(sim.me&&!sim.nat[sim.me].alive);store.set(SAVE,null);for(const d of document.querySelectorAll("dialog[open]"))d.close();mode="end";caps=[];$("cap").textContent="";hud();show("end");$("board").hidden=$("vicSide").hidden=true;const n=NAMES[w-1],tn=sim.t/TURN,yr=when()[1],me=sim.me;
+  $("endH").textContent=n+({science:"が科学勝利！",culture:"が文化勝利！"}[how]||"が天下を統一！");const r=me?sim.nat[me].rank:0,bet=sim.nat[sim.bet];
+  $("endP").textContent=(me?(w===me?"おめでとう、あなたの勝利です。":r?`${NAMES[me-1]}は47県中${r}位でした。`:`${NAMES[me-1]}は最後まで生き残りました。`)+`最高ランクは「${RANKS[sim.nat[me].top].name}」。`:(w===sim.bet?"予想的中！":`予想した${bet.name}は${bet.rank?bet.rank+"位":"最後まで生き残り"}でした。`))+({science:" 宇宙船が月に着きました。",culture:" 文化が全国に広まりました。"}[how]||"")+` ${clock(sim.t)}、${yr}に決着。`;let fresh="";if(me&&w===me){const o=rec[me];if(!o)fresh=` クリアした県は${Object.keys(rec).length+1}/47になりました。`;if(!o||hard(sim.lvl)>hard(o.lvl)||(sim.lvl===o.lvl&&tn<o.n))rec[me]={n:tn,how,lvl:sim.lvl};store.set("tdfk-rec",rec)}$("endP").textContent+=fresh;chart(w);
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*130));layout()}
+
+// ===== 情報の表示 =====
+function hud(){
+  ink=dirty=true;teams();if(!sim)return;$("grd").hidden=$("todo").hidden=$("ctl").hidden;
+  {const n=needTech();$("next").disabled=mode!=="run";$("next").classList.toggle("pick",n);$("next").classList.toggle("on",!!speed&&!n);$("next").textContent=n?"技術をえらぶ":speed?"止める":"進める"}
+  const top=sim.alive().sort((a,b)=>b.n-a.n),h=hero(),w=sim.nat[h],me=sim.me&&sim.nat[sim.me],pct=c=>c.n/LAND.length*100,place=top.indexOf(w)+1,bw=$("share").offsetWidth||360;
+  $("left").textContent=when()[1];
+  const main=top.slice(0,9);if(place>9)main.push(w);{const at=main.map(c=>main.findIndex(d=>TEAM[d.id]===TEAM[c.id])),o=new Map(main.map((c,i)=>[c,at[i]]));main.sort((a,b)=>o.get(a)-o.get(b))}const rest=100-main.reduce((a,c)=>a+pct(c),0); // 勢力の帯
+  $("share").innerHTML=main.map(c=>{const p=pct(c),z=p*bw/100,n=short(c.id),t=z>(n.length+3)*13+8?`${n} ${p.toFixed(0)}%`:z>n.length*13+4?n:"";return`<span class="${c.id===h?"me":""}" style="--c:${css(c.id)};--t:${inkOn(c.id)};flex:${p.toFixed(2)} 1 0">${t}</span>`}).join("")+(rest>.5?`<span style="--c:#24506b;--t:#fff;flex:${rest.toFixed(2)} 1 0">${rest*bw/100>70?`ほか${top.length-main.length}県`:""}</span>`:"");
+  const side=document.body.classList.contains("side"),playing=!!(me&&me.alive),bd=side||!playing;
+  $("board").hidden=!bd||mode==="end";$("vicSide").hidden=!side||mode==="end";let rows=5;if(side&&mode!=="end"){$("vicSide").innerHTML=vic();const room=innerHeight-$("top").offsetHeight-$("hud").offsetHeight-16,v=$("vicSide").offsetHeight;if(room<v)$("vicSide").hidden=true;rows=Math.min(10,Math.floor((room-($("vicSide").hidden?0:v))/26));if(rows<2)$("board").hidden=true}
+  if(bd){const list=top.slice(0,rows);if(list.length&&place>list.length)list[list.length-1]=w;
+    $("board").innerHTML=list.map(c=>`<li class="${c.id===h?"me":""}"><span>${top.indexOf(c)+1}</span><span>${c.name}</span><i style="--c:${css(c.id)};width:${Math.max(1,pct(c)/pct(top[0])*100).toFixed(1)}%"></i><span>${fmt(c.T)}</span></li>`).join("")}
+  const k=w.alive?sim.rank(w):-1,nx=RANKS[k+1],grow=k<0?`${w.name}は脱落しました。`:`成長度${(sim.score(w)*100).toFixed(1)}%。`+(nx?`${(nx.min*100).toFixed(0)}%で「${nx.name}」に成長。`:"最高ランクです。");
+  $("rk").hidden=$("rkN").hidden=playing;
+  if(!playing){const num=RANKS.map(()=>0);for(const c of top)num[sim.rank(c)]++;$("rk").innerHTML=RANKS.map((r,i)=>`<div style="--c:${r.col}" class="${i===k?"on":""}">${r.name}<small>${num[i]}県</small></div>`).join("");$("rkN").textContent=(k<0?"":`予想した${w.name}：`)+grow;return}
+  const run=mode==="run",m=sim.cap(me),f=$("pct").value/100;
+  $("bar").firstElementChild.style.width=Math.min(100,me.T/m*100)+"%";$("barT").textContent=`${short(h)}　兵力 ${fmt(me.T)}/${fmt(m)}`;$("atkT").textContent=`お金 ${fy(me.money).replace("円","")}`;
+  put($("pctB"),[[20,"少し"],[40,"ふつう"],[70,"多め"],[100,"全部"]].map(([v,n])=>`<button data-v="${v}" aria-pressed="${v/100===f}">${n}<small>${fmt(me.T*v/100)}</small></button>`).join(""));
+  
+  $("grd").disabled=!run;$("grd").setAttribute("aria-pressed",!!me.guard);$("grd").textContent=me.guard?"守り中":"守る";
+  const can=ks=>run&&ks.some(q=>{const p=sim.price(me,q);return p>0&&me.money>=p&&(!ARMS[q]||me.civ>=ARMS[q].civ)});
+  for(const b of $("tabs").children){b.setAttribute("aria-selected",b.dataset.t===tab);b.classList.toggle("can",b.dataset.t!==tab&&(b.dataset.t==="tech"?!me.res&&sim.avail(me).length>0:can({war:[],shop:["gdp","wpn","wall"],arms:Object.keys(ARMS),work:sim.works(me)}[b.dataset.t])))}
+  for(const q of["war","tech","shop","work","arms"])$(q).hidden=tab!==q;
+  if(tab==="shop"){for(const b of $("shop").querySelectorAll("[data-k]")){const q=b.dataset.k,p=sim.price(me,q),full=q==="hire"?p<=0:p===Infinity;b.disabled=!run||full||me.money<p;
+      b.children[0].textContent=q==="hire"?"徴兵":`${NM[q]} Lv${me.lv[q]}`;b.children[1].textContent=full?(q==="hire"?"兵力は満タン":"最大"):`${fy(p)}\n`+(q==="hire"?"+"+fmt(sim.hireN(me)):`${{gdp:"GDP",wpn:"攻撃",wall:"守備"}[q]}+${ECO[q]*100}%`)}
+    $("govT").textContent=`攻撃力+${Math.round((sim.wide(me)*(1+me.lv.wpn*ECO.wpn)-1)*100)}%・収入10秒で+${fy(sim.income(me)*10)}`;
+    for(const b of $("shop").querySelectorAll("[data-g]")){const q=b.dataset.g;b.setAttribute("aria-pressed",me.gov===q);b.children[0].textContent=GOV[q].name;b.children[1].textContent=fxText(GOV[q].fx).replace("、","\n")}}
+  if(tab==="work"){const p=sim.price(me,"kofun"),own=Object.keys(WONDER).filter(k=>sim.won[k]===me.id),oth=Object.keys(WONDER).filter(k=>sim.won[k]&&sim.won[k]!==me.id);
+    put($("work"),`<p class="note">早い者勝ち・どれも${fy(p)}</p>`+Object.keys(WONDER).filter(k=>!sim.won[k]&&me.tech[WONDER[k].req]).map(k=>{const q=WONDER[k],ok=me.tech[q.req];return`<button data-k="${k}" ${ok&&run&&me.money>=p?"":"disabled"}><b>${q.name}</b>${ok?fxText(q.fx):`「${TECH[q.req].name}」の研究が必要`}</button>`}).join("")+(l=>l.length?`<p class="note">技術を研究すると増えます：${l.map(k=>`${WONDER[k].name}（${TECH[WONDER[k].req].name}）`).join("、")}</p>`:"")(Object.keys(WONDER).filter(k=>!sim.won[k]&&!me.tech[WONDER[k].req]))+(own.length?`<p class="note"><b>あなたの偉業</b>：${own.map(k=>`${WONDER[k].name}（${fxText(WONDER[k].fx)}）`).join("、")}</p>`:"")+(oth.length?`<p class="note">ほかの県が完成：${oth.map(k=>`${WONDER[k].name}（${short(sim.won[k])}）`).join("、")}</p>`:""))}
+  if(tab==="tech"){const r=me.res,av=sim.avail(me);
+    $("techNow").hidden=!r&&av.length>0;put($("techNow"),r?`<b>${TECH[r].name}</b> を研究中・あと${secs(sim.turns(me,r)*TURN)}秒<br>${techText(r)}<div class="bar"><i style="width:${Math.min(100,me.sp/TCOST[TECH[r].col]*100).toFixed(0)}%"></i></div>`:av.length?`<b>次に研究する技術を選ぼう</b><br>${CIV.names[me.civ-1]}・科学力 ${Math.round(sim.science(me))}`:"<b>すべての技術を研究しました</b>");
+    put($("pickT"),av.map(k=>`<button data-k="${k}" aria-pressed="${k===r}">${!r&&k===bestTech()?`<em>おすすめ</em>`:""}<b>${TECH[k].name}</b>${techText(k)}<br>${secs(sim.turns(me,k)*TURN)}秒</button>`).join(""))}
+  if(target&&sim.own[target.cell]!==target.o){ // 選んだマスが取られたら、同じ相手の残りの土地を選び直す
+    if(target.o&&sim.nat[target.o].alive){const X=target.cell%W,Y=target.cell/W|0;let b=-1,bd=1e9;for(const i of LAND)if(sim.own[i]===target.o){const v=(i%W-X)**2+((i/W|0)-Y)**2;if(v<bd){bd=v;b=i}}target=b<0?null:{cell:b,o:target.o}}else target=null}
+  const o=target?sim.own[target.cell]:0,d=o?sim.nat[o]:null;
+  if(tab==="arms"){$("armT").textContent=d?`目標：${d.name}（兵力 ${fmt(d.T)}・${CIV.names[d.civ-1]}）`:"地図で相手の県をタップして、兵器を選ぼう。";
+    for(const b of $("arms").querySelectorAll("button")){const a=ARMS[b.dataset.k],lock=me.civ<a.civ;b.disabled=lock||!run||me.money<sim.price(me,b.dataset.k);b.children[0].textContent=a.name+(lock?"（未開発）":"　"+fy(sim.price(me,b.dataset.k)));b.children[1].textContent=lock?`「${Object.values(TECH).find(q=>q.arm===b.dataset.k).name}」の研究で解禁`:a.text}}
+  const al=d&&sim.allied(sim.me,o),adj=target&&sim.adj[sim.me*48+o];
+  $("tgt").classList.toggle("on",!!target);
+  $("pctB").hidden=!target||al;$("acts").hidden=!target;$("atk").hidden=al||!adj;$("sea").hidden=al||adj;$("rep").hidden=al||!adj;$("ally").hidden=!d;for(const b of["atk","rep","sea","ally"])$(b).disabled=!run;$("sea").classList.toggle("go",!adj);
+  put($("atk"),"攻撃");put($("rep"),"倒すまで攻撃");put($("sea"),"船で攻撃");put($("ally"),al?"同盟をやめる":"同盟");
+  const bad=me.inc>me.T*.35&&!me.guard;$("todo").hidden=!bad;$("todo").className="bad";$("todo").textContent="攻め込まれています！「守る」を押そう";$("tabs").hidden=tab==="war"&&!!target;
+  if(d){const q=sim.odds(sim.me,o,f),pals=Object.keys(d.ally).filter(x=>+x!==sim.me).map(x=>short(+x));
+    const tag=al?`<span class="tag g">同盟中・あと${secs(me.ally[o]-sim.t)}秒</span>`:q>=.95?`<span class="tag g">${adj?"":"船で"}倒せそう</span>`:`<span class="tag ${q>=.3?"g":q<.1?"b":""}">${adj?"":"船で"}${q>=.3?"有利":q<.1?"不利":"まずまず"} ${Math.round(q*100)}%</span>`;
+    put($("tgt"),`<div class="h"><b>${short(o)}</b><span>${fmt(d.T)}</span>${tag}${pals.length&&!al?`<small>${pals.join("・")}と同盟</small>`:""}<button id="clr" aria-label="えらび直す">✕</button></div>`)}
+  else put($("tgt"),target?`<p class="odds">空き地（離島など）</p>`:me.guard?`<p class="odds">守り中（守備力2倍）。攻撃すると解除されます。</p>`:(war?`<div class="row"><b class="f">${sim.nat[war.o].name}をくり返し攻撃中</b><button id="stopA">やめる</button></div>`:advise(me)));
+  if(sim.offer&&(sim.offer.until<sim.t||!sim.nat[sim.offer.from].alive))sim.offer=null;
+  $("offer").hidden=!sim.offer;if(sim.offer)$("offerT").textContent=NAMES[sim.offer.from-1]+"から同盟の申し込み";
+}
+
+// ===== 地図を塗る（土地が動いたときだけ） =====
+function relabel(now){const b=poles(sim?sim.own:HOME);labels=b.map((p,i)=>{if(!i||p.i<0)return null;const x=p.i%W+.5,y=(p.i/W|0)+.5,o=labels[i];return o&&!now&&Math.hypot(o.x-x,o.y-y)<60?{x:o.x+(x-o.x)*.35,y:o.y+(y-o.y)*.35,d:o.d+(p.d-o.d)*.35}:{x,y,d:p.d}})}
+function paint(){
+  const h=hero(),tg=target&&sim?target.o:0,edge=[];teams();
+  edge[h]=sim?.nat[h].guard?rgb(90,230,255):rgb(255,255,255);if(tg)edge[tg]=rgb(255,216,58);
+  owners();
+  const C=[],D=[];for(let i=0;i<=N;i++){C[i]=i?colOf(i):COL[0];D[i]=rgb(C[i][0]*.42,C[i][1]*.42,C[i][2]*.42)}
+  for(let n=0;n<LN;n++){const j=LJ[n],hx=LH[n],o=HO[hx],e=edge[o],d=LD[n],b=LB[n];
+    if(d&&d<=(e===undefined?2:4)&&(HO[LA[n]]!==o||(b>=0&&HO[b]!==o))){px[j]=e===undefined?D[o]:e;continue}
+    if(e!==undefined&&LC[n]){px[j]=e;continue}
+    const c=C[o];let s=LS[n];if(d===1)s*=.9;if(LC[n]===1)s*=.72;
+    const q=heat[hx]*9;px[j]=rgb(c[0]*s+q,c[1]*s+q,c[2]*s+q)}
+  bg.putImageData(img,0,0);
+  // 攻撃の矢印：前線のまん中と向きを求める
+  const seen=new Set();
+  if(sim&&mode!=="setup"){let ks=[...sim.cand].filter(([k])=>sim.A[k]>20&&k%48);ks=sim.me?ks.filter(([k])=>k%48===sim.me||(k/48|0)===sim.me):ks.sort((a,b)=>sim.A[b[0]]-sim.A[a[0]]).slice(0,7);
+    for(const[k,l]of ks){const p=k/48|0,st=Math.ceil(l.length/80);let x=0,y=0,dx=0,dy=0,n=0;for(let i=0;i<l.length;i+=st){const c=l[i];x+=c%W;y+=c/W|0;n++;for(const q of NB)if(sim.own[c+q]===p){const v=q===1?[-1,0]:q===-1?[1,0]:q===W?[0,-1]:[0,1];dx+=v[0];dy+=v[1]}}
+      x/=n;y/=n;let c=l[0],bd=1e9;for(const i of l){const q=(i%W-x)**2+((i/W|0)-y)**2;if(q<bd){bd=q;c=i}}
+      if(!dx&&!dy)dx=1;const len=Math.hypot(dx,dy),z={x:c%W+.5,y:(c/W|0)+.5,dx:dx/len,dy:dy/len,s:sim.A[k]},f=front.get(k);seen.add(k);
+      if(f&&Math.hypot(f.x-z.x,f.y-z.y)<30)for(const v in z)f[v]+=(z[v]-f[v])*(v==="s"?1:.3);else front.set(k,z)}}
+  for(const k of front.keys())if(!seen.has(k))front.delete(k);
+}
+
+// ===== 描く =====
+function unit(u,X,Y,z){ // 兵器の絵
+  const c=css(u.p);g.save();g.lineWidth=1.5;g.strokeStyle="#fff";g.lineJoin="round";
+  if(u.k==="gun"){const l=Math.hypot(u.tx-u.sx,u.ty-u.sy)||1,k=Math.hypot(u.x-u.sx,u.y-u.sy)/l;g.translate(X,Y-Math.sin(k*Math.PI)*l*view.s*.3);g.fillStyle="#1d2a31";g.beginPath();g.arc(0,0,z*.5,0,7);g.fill();g.stroke()}
+  else if(u.k==="tank"){g.translate(X,Y);if(u.a)g.scale(-1,1);g.fillStyle="#26343b";g.beginPath();g.roundRect(-z*1.3,z*.15,z*2.6,z*.75,z*.35);g.fill();g.stroke();g.fillStyle=c;g.beginPath();g.roundRect(-z*1.1,-z*.35,z*2.2,z*.6,z*.15);g.fill();g.stroke();g.beginPath();g.roundRect(-z*.55,-z*.95,z*1.1,z*.65,z*.2);g.fill();g.stroke();g.fillStyle="#26343b";g.fillRect(z*.5,-z*.78,z*1.2,z*.26);
+    g.fillStyle="#fff";for(let i=-2;i<=2;i++){g.beginPath();g.arc(i*z*.45,z*.53,z*.13,0,7);g.fill()}}
+  else{g.translate(X,Y);g.rotate(u.a);if(u.k==="jet"){g.fillStyle=c;g.beginPath();for(const[a,b]of[[1.7,0],[.5,.25],[-.5,1.3],[-.8,1.3],[-.5,.3],[-1.2,.65],[-1.4,.65],[-1.2,0],[-1.4,-.65],[-1.2,-.65],[-.5,-.3],[-.8,-1.3],[-.5,-1.3],[.5,-.25]])g.lineTo(a*z,b*z);g.closePath();g.fill();g.stroke()}
+    else{g.fillStyle="#ff8a1e";g.beginPath();g.moveTo(-z*1.2,-z*.25);g.lineTo(-z*2.3,0);g.lineTo(-z*1.2,z*.25);g.fill();g.fillStyle="#f2f5f6";g.strokeStyle="#26343b";g.beginPath();g.moveTo(-z*1.2,-z*.35);g.lineTo(z*.8,-z*.35);g.quadraticCurveTo(z*1.6,0,z*.8,z*.35);g.lineTo(-z*1.2,z*.35);g.closePath();g.fill();g.stroke();g.fillStyle=c;g.fillRect(-z*.9,-z*.33,z*.5,z*.66)}}
+  g.restore();
+}
+const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+function bubble(i,l,fill,ink,boxes){ // 自分と相手は吹き出し。陸をなるべく隠さない向きに出す
+  const f=area.w<520?14:16,n=sim?short(i):(rec[i]?"★":"")+NAMES[i-1],t=sim?fmt(sim.nat[i].T):"";g.font=`800 ${f}px ${FONT}`;const w=g.measureText(n+(t?" "+t:"")).width+14,h=f*1.65,X=view.x+l.x*view.s,Y=view.y+l.y*view.s;
+  let best=null,bs=1e9;
+  if(l.d*view.s>w*.4)best={x:X-w/2,y:Y-h/2,w,h,in:1};
+  else for(let k=0;k<8;k++){const a=k*Math.PI/4,cx=X+Math.cos(a)*(w/2+l.d*view.s+8),cy=Y+Math.sin(a)*(h/2+l.d*view.s+12),b={x:cx-w/2,y:cy-h/2,w,h};let v=bub[i]===k?-2.5:0;
+    for(let q=0;q<21;q++){const px=(b.x+w*(q%7)/6-view.x)/view.s|0,py=(b.y+h*(q/7|0)/2-view.y)/view.s|0;if(HOME[px+py*W]>0)v++}
+    for(const o of boxes)if(hit(b,o))v+=30;if(b.x<area.x+4||b.x+w>area.x+area.w-4||b.y<area.y+4||b.y+h>area.y+area.h-4)v+=20;if(v<bs){bs=v;best={...b,k}}}
+  bub[i]=best.k;boxes.push(best);
+  return()=>{const cx=best.x+w/2,cy=best.y+h/2;g.lineJoin="round";g.lineWidth=2;g.strokeStyle="#fff";g.fillStyle=fill;
+    if(!best.in){const a=Math.atan2(Y-cy,X-cx)+Math.PI/2;g.beginPath();g.moveTo(cx+Math.cos(a)*6,cy+Math.sin(a)*6);g.lineTo(X,Y);g.lineTo(cx-Math.cos(a)*6,cy-Math.sin(a)*6);g.closePath();g.stroke();g.fill()}
+    g.beginPath();g.roundRect(best.x,best.y,w,h,6);g.stroke();g.fill();if(!best.in){const a=Math.atan2(Y-cy,X-cx)+Math.PI/2;g.beginPath();g.moveTo(cx+Math.cos(a)*6,cy+Math.sin(a)*6);g.lineTo(X,Y);g.lineTo(cx-Math.cos(a)*6,cy-Math.sin(a)*6);g.fill()}
+    g.font=`800 ${f}px ${FONT}`;g.fillStyle=ink;g.fillText(n+(t?" "+t:""),cx,cy+f*.36)}
+}
+function crown(X,q,w){g.fillStyle="#ffd83a";g.strokeStyle="#6b4a00";g.lineWidth=1.5;g.beginPath();g.moveTo(X-w,q);g.lineTo(X-w,q-w*.9);g.lineTo(X-w*.45,q-w*.45);g.lineTo(X,q-w*1.2);g.lineTo(X+w*.45,q-w*.45);g.lineTo(X+w,q-w*.9);g.lineTo(X+w,q);g.closePath();g.fill();g.stroke()}
+function names(){ // 大事な県から順に置き、重なる名前は出さない
+  const{s,x,y}=view,h=hero(),tg=target&&sim?target.o:0,al=sim?sim.alive():null,lead=sim?al.reduce((a,b)=>a.n>b.n?a:b).id:0,tb=$("tools").getBoundingClientRect(),cb=g.canvas.getBoundingClientRect(),boxes=[{x:tb.x-cb.x-3,y:tb.y-cb.y-3,w:tb.width+6,h:tb.height+6}],out=[],next=new Set();g.textAlign="center";
+  if(tg&&labels[tg]&&sim.nat[tg].alive)out.push(bubble(tg,labels[tg],"#ffd83a","#13222b",boxes));
+  if(labels[h]&&(!sim||sim.nat[h].alive)){const d=bubble(h,labels[h],"#d9271c","#fff",boxes);out.unshift(d);if(h===lead&&sim.t>4){const b=boxes[boxes.length-1];out.push(()=>crown(b.x+b.w/2,b.y-3,9))}}
+  labels.map((l,i)=>{if(!l||i===h||i===tg||(sim&&!sim.nat[i].alive))return null;const pal=!!sim?.me&&sim.allied(sim.me,i),near=pal||(sim?.me&&sim.adj[sim.me*48+i]>0),key=i===lead&&sim,r=l.d*s;if(r<5&&!key&&!near)return null;
+    return{i,l,key,near,pal,f:Math.max(11,Math.min(area.w<520?22:30,r*.8)),p:(key?1e4:0)+(near?500:0)+(pal?900:0)+r*4+(shown.has(i)?14:0)}}).filter(Boolean).sort((a,b)=>b.p-a.p).forEach(e=>{
+    const{i,l,f}=e,c=sim?.nat[i],n=(!sim&&rec[i]?"★":"")+short(i),X=x+l.x*s,Y=y+l.y*s,num=sim&&(f>=13||e.key||e.near),t=num?e.pal?"同盟":fmt(c.T):"",wd=Math.max(n.length*f,t.length*f*.5);
+    const box=(k)=>({x:X-wd/2-1,y:Y-f*.95,w:wd+2,h:f*(k?1.95:1.2)});let full=num,b=box(full);
+    if(boxes.some(o=>hit(b,o))){full=false;b=box(false);if(!num||boxes.some(o=>hit(b,o)))return}
+    boxes.push(b);next.add(i);
+    out.unshift(()=>{g.lineJoin="round";g.strokeStyle="#ffffffee";g.fillStyle=e.pal?"#b81c12":"#13222b";g.lineWidth=Math.max(3,f*.22);g.font=`800 ${f}px ${FONT}`;g.strokeText(n,X,Y);g.fillText(n,X,Y);
+      if(full){g.font=`800 ${Math.max(10.5,f*.74)}px ${FONT}`;g.strokeText(t,X,Y+f*.86);g.fillText(t,X,Y+f*.86)}
+      if(c?.guard&&f>=13){const z=f*.42,a=X+f*(n.length/2+.55),q=Y-f*.38;g.fillStyle="#46e1ff";g.strokeStyle="#0b3c55";g.lineWidth=1.5;g.beginPath();g.moveTo(a-z,q-z);g.lineTo(a+z,q-z);g.lineTo(a+z,q+z*.2);g.lineTo(a,q+z*1.2);g.lineTo(a-z,q+z*.2);g.closePath();g.fill();g.stroke()}
+      if(e.key&&sim.t>4)crown(X,Y-f*1.02,Math.max(8,f*.6))})});
+  if(s>2.3){const small=(c,t,col,dy)=>{const[X,Y]=spot(c,s);if(X<area.x-40||X>area.x+area.w+40)return;const b={x:X-t.length*6,y:Y+dy-10,w:t.length*12,h:14};if(boxes.some(o=>hit(b,o)))return;boxes.push(b);out.unshift(()=>{g.font=`800 11.5px ${FONT}`;g.lineJoin="round";g.lineWidth=3.5;g.strokeStyle="#13222b";g.fillStyle=col;g.strokeText(t,X,Y+dy);g.fillText(t,X,Y+dy)})};
+    for(const q of SITES)small(q.cell,q.name,"#ffe16b",CITY.includes(q.cell)?-s*8-6:s*2+13);CITY.forEach((c,i)=>small(c,CITYN[i],"#fff",s*1.1+15))}
+  shown=next;for(const d of out)d();
+}
+const spot=(c,s)=>[view.x+(c%W+.5)*s,view.y+((c/W|0)+.5)*s];
+function marks(){const s=view.s; // 県庁所在地の町と、名所の鳥居
+  if(s>1.45)for(const c of CITY){const[a,b]=spot(c,s),z=Math.min(9,2.2+s*1.1);g.lineWidth=1.2;g.strokeStyle="#13222b";g.fillStyle="#fff";g.beginPath();g.rect(a-z*.75,b-z*.2,z*1.5,z*.9);g.fill();g.stroke();g.fillStyle="#3c5566";g.beginPath();g.moveTo(a-z,b-z*.2);g.lineTo(a,b-z);g.lineTo(a+z,b-z*.2);g.closePath();g.fill();g.stroke()}
+  for(const q of SITES){let[a,b]=spot(q.cell,s);const z=Math.max(3.6,Math.min(13,2.4*s));if(CITY.includes(q.cell))b-=z*1.7;const p=()=>{g.beginPath();g.moveTo(a-z,b-z*.75);g.lineTo(a+z,b-z*.75);g.moveTo(a-z*.7,b-z*.25);g.lineTo(a+z*.7,b-z*.25);g.moveTo(a-z*.5,b-z*.75);g.lineTo(a-z*.5,b+z*.8);g.moveTo(a+z*.5,b-z*.75);g.lineTo(a+z*.5,b+z*.8);g.stroke()};g.lineCap="round";g.lineWidth=z*.34+2.4;g.strokeStyle="#13222b";p();g.lineWidth=z*.34;g.strokeStyle="#ffd83a";p();g.lineCap="butt"}
+}
+function arrows(){const now=performance.now()/1000;
+  for(const[k,f]of front){const p=k/48|0,o=k%48,my=p===sim.me,inc=o===sim.me,L=Math.max(15,Math.min(34,13+view.s*5)),w=L*.3,push=calm||mode!=="run"||!speed?0:Math.sin(now*6)*2,X=view.x+f.x*view.s+f.dx*push,Y=view.y+f.y*view.s+f.dy*push;
+    g.save();g.translate(X,Y);g.rotate(Math.atan2(f.dy,f.dx));g.beginPath();for(const[a,b]of[[-L*.7,-w*.5],[0,-w*.5],[0,-w*1.25],[L*.6,0],[0,w*1.25],[0,w*.5],[-L*.7,w*.5]])g.lineTo(a,b);g.closePath();g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#fff";g.stroke();g.fillStyle=my?"#d9271c":inc?"#13222b":css(p);g.fill();g.restore();
+    if(my||inc){const t=fmt(f.s),a=X-f.dx*L*1.2,b=Y-f.dy*L*1.2+4;g.textAlign="center";g.font=`800 12px ${FONT}`;g.lineJoin="round";g.lineWidth=3.5;g.strokeStyle="#fff";g.strokeText(t,a,b);g.fillStyle=my?"#b81c12":"#13222b";g.fillText(t,a,b)}}
+}
+function draw(){
+  const r=cv.width/innerWidth,{s,x,y}=view;g.setTransform(1,0,0,1,0,0);g.fillStyle="#123c58";g.fillRect(0,0,cv.width,cv.height);
+  g.setTransform(r,0,0,r,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(seaC,x,y,W*s,H*s);g.drawImage(buf,x,y,W*s,H*s);g.globalAlpha=Math.max(.12,Math.min(.9,(s-.95)*.8));g.drawImage(terC,x,y,W*s,H*s);g.globalAlpha=1;
+  g.strokeStyle="#ffffff70";g.lineWidth=1.5;g.beginPath();g.roundRect(x+36*s,y+26*s,48*s,66*s,6);g.stroke(); // 沖縄の枠
+  if(sim)for(const b of sim.boats){const n=Math.min(b.path.length-1,b.i|0),p=b.path[n],end=b.path[b.path.length-1],me=b.p===sim.me,inc=sim.me&&sim.own[end]===sim.me&&!me,q=k=>[x+(k%W+.5)*s,y+((k/W|0)+.5)*s];
+    g.strokeStyle=inc?"#ffb43a":me?"#ff9a90":"#ffffff55";g.lineWidth=inc||me?2.5:1.2;g.setLineDash(inc||me?[6,4]:[3,5]);g.beginPath();for(let k=n;k<b.path.length;k+=4)g.lineTo(...q(b.path[k]));g.lineTo(...q(end));g.stroke();g.setLineDash([]);
+    const[a,c]=q(p),z=Math.max(me||inc?6.5:4.5,2.2*s);g.fillStyle=css(b.p);g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.moveTo(a-z*1.3,c);g.lineTo(a+z*1.3,c);g.lineTo(a+z*.7,c+z*.8);g.lineTo(a-z*.7,c+z*.8);g.closePath();g.fill();g.stroke();g.fillStyle="#fff";g.beginPath();g.moveTo(a,c-z*1.5);g.lineTo(a+z,c-2);g.lineTo(a,c-2);g.fill()}
+  marks();if(sim)arrows();
+  if(target&&sim){const a=x+(target.cell%W+.5)*s,b=y+((target.cell/W|0)+.5)*s;g.lineWidth=4;g.strokeStyle="#13222b";g.beginPath();g.arc(a,b,7,0,7);g.stroke();g.lineWidth=2;g.strokeStyle="#ffd83a";g.stroke()}
+  names();
+  if(sim)for(const u of sim.units)unit(u,x+u.x*s,y+u.y*s,Math.max(9,3.2*s));
+  const T=performance.now();booms=booms.filter(b=>T-b.t<700);for(const b of booms){const k=(T-b.t)/700,X=x+b.x*s,Y=y+b.y*s,R=b.r*s*(.35+.65*Math.sqrt(k));g.globalAlpha=1-k;g.fillStyle="#ffb02e";g.beginPath();g.arc(X,Y,R,0,7);g.fill();g.fillStyle="#fff6d0";g.beginPath();g.arc(X,Y,R*.55,0,7);g.fill();g.strokeStyle="#d9271c";g.lineWidth=2;g.beginPath();g.arc(X,Y,R,0,7);g.stroke();g.globalAlpha=1}
+}
+let last=0,acc=0,ui=0,lab=0,pt=0;
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(mode==="count"){const o=Math.ceil(cnt);cnt-=dt*1.4;const n=Math.ceil(cnt);$("big").hidden=false;$("big").textContent=n>0?n:"GO!";if(n!==o){beep(n>0?440:880,.12);}if(cnt<-.7){mode="run";$("big").hidden=true;hud()}dirty=true}
+  if(mode==="run"&&speed&&!document.querySelector("dialog[open]")){if(needTech())askTech();acc+=dt*speed*TEMPO;while(acc>=.1&&mode==="run"&&speed){acc-=.1;sim.tick();events();if(mode==="run")autoWar();if(needTech()&&mode==="run")askTech()}ink=dirty=true}
+  if(cam){const k=1-Math.exp(-dt*7);for(const v of["s","x","y"])view[v]+=(cam[v]-view[v])*k;if(Math.abs(cam.s-view.s)<.004&&Math.hypot(cam.x-view.x,cam.y-view.y)<.5){view={...cam};cam=null}dirty=true}
+  if(sim&&now>lab){lab=now+130;relabel()}
+  if(sim&&mode!=="end"&&now>ui){ui=now+250;hud()}
+  if(booms.length)dirty=true;
+  showCap(now);
+  if(ink&&now>pt){pt=now+75;ink=false;paint();dirty=true}
+  if(dirty){dirty=false;draw()}
+  requestAnimationFrame(frame);
+}
+window.dbg=()=>({css,speed,war,study,sim,mode,view,base,area,labels,setSpeed,setTarget:aim});
+addEventListener("resize",()=>layout());const panelObs=new ResizeObserver(()=>layout(true));for(const e of document.querySelectorAll(".panel,#board,#top"))panelObs.observe(e);
+document.fonts?.ready.then(()=>layout(true));
+
+// ===== 起動：ページが新しい版に入れ替わっても、遊んでいた続きから始める =====
+window.claude?.hot?.snapshot?.(snap);
+function resume(d){ // 保存した状態から始める。読めないデータなら設定画面のまま
+  if(d?.data)$("data").value=d.data;
+  if(d?.game)try{const q=d.game;vals=q.vals;sim=new Sim(vals,q.me,q.abil,q.real,q.lvl??1,q.ways).load(q.s);sel=q.s.bet;begin(!!q.me);if(q.me&&!sim.nat[q.me].alive)$("ctl").hidden=true;mode="run";setSpeed(0);relabel(true);hud();layout();if(q.me){view=closeUp();free=true}say("「進める」で再開")}catch{sim=null;store.set(SAVE,null);setup()}
+}
+function boot(d){if(d?.sel)sel=d.sel;if(d?.data)$("data").value=d.data;setup();if(d?.game)resume(d);requestAnimationFrame(frame)}
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
